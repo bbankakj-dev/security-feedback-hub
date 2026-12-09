@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security Pulse 2569</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12233F;--bg:#F3F5F8;--card:#fff;--line:#DDE3EA;--amber:#F2A900;--teal:#0E8F83;--mut:#5B6B80;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,sans-serif}
+h1,h2,h3,.big{font-family:Prompt,Sarabun,sans-serif;margin:0}
+.tread{height:16px;background:repeating-linear-gradient(115deg,var(--ink) 0 12px,var(--amber) 12px 16px)}
+#app{max-width:720px;margin:0 auto;padding:20px 16px 90px}
+h1{font-size:28px;line-height:1.25;margin:14px 0 4px}h2{font-size:19px;margin:28px 0 10px}h3{font-size:16px;margin-bottom:10px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}
+.card p{margin:0 0 12px}
+.hero{padding:28px 0 8px}.hero h1{font-size:34px}
+.entry{display:block;width:100%;text-align:left;background:var(--ink);color:#fff;border:0;border-radius:18px;padding:22px;margin:0 0 12px;font:inherit;cursor:pointer;text-decoration:none}
+.entry b{font:700 20px Prompt,sans-serif;display:block}.entry span{opacity:.8}
+.entry.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.link{color:var(--mut);text-decoration:underline;display:inline-block;margin-top:8px;background:none;border:0;font:inherit;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.lang button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;color:var(--ink)}
+.chips button.on,.lang button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rate{display:flex;gap:8px}
+.rate button{flex:1;height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;font:600 18px Prompt,sans-serif;cursor:pointer;color:var(--ink)}
+.rate .na{flex:.7;font-size:13px;color:var(--mut)}
+.rate .s1.on{background:#D64545}.rate .s2.on{background:#E8873A}.rate .s3.on{background:#E6B422;color:var(--ink)}.rate .s4.on{background:#5FAE68}.rate .s5.on{background:var(--teal)}
+.rate .on{color:#fff;border-color:transparent}.rate .na.on{background:var(--mut)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.legend{font-size:14px;color:var(--mut);margin:0 0 10px}
+textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical}
+.prog{position:sticky;top:0;z-index:5;height:6px;background:var(--line);margin:0 -16px}.prog i{display:block;height:100%;width:0;background:var(--amber);transition:width .25s}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px}
+.send{display:block;max-width:688px;margin:0 auto;width:100%;border:0;border-radius:14px;background:var(--ink);color:#fff;padding:15px;font:700 17px Prompt,sans-serif;cursor:pointer}
+.send:disabled{background:#B7C0CC;cursor:not-allowed}
+.top{display:flex;justify-content:space-between;align-items:center}
+.back{color:var(--ink);text-decoration:none;font-size:22px;padding:6px 10px 6px 0}.lang{display:flex;gap:6px}.lang button{padding:5px 12px}
+.note{background:#FFF4D6;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px}
+.thanks{text-align:center;padding:60px 0}.thanks .big{font-size:26px}
+/* summary */
+.kpis{display:flex;gap:12px;align-items:center;margin:0 0 14px}
+.ring{--p:0;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--teal) calc(var(--p)*1%),#DDE3EA 0);display:grid;place-items:center;flex:none}
+.ring b{width:84px;height:84px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 28px Prompt,sans-serif}
+.kpis small{color:var(--mut);display:block}
+.row{display:grid;grid-template-columns:1fr 46px;gap:2px 10px;margin:0 0 12px;font-size:15px}
+.row .t{grid-column:1/-1}.trk{height:10px;background:#E6EAF0;border-radius:6px;align-self:center;overflow:hidden}.trk i{display:block;height:100%;border-radius:6px}
+.row b{text-align:right;font-family:Prompt}.row.low .t:after{content:" ควรปรับปรุง";color:#D64545;font-weight:600;font-size:13px}
+.tabs{margin:0 0 14px}.q{border-left:4px solid var(--amber);background:#fff;padding:8px 12px;margin:0 0 8px;border-radius:0 10px 10px 0}
+@media print{.tabs,.bar,.back,.prog,.noprint{display:none!important}body{background:#fff}.card{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="tread"></div><main id="app"></main>
+<script>
+/* ===== ตั้งค่า: วาง URL ของ Google Apps Script (Web app) ตรงนี้ ===== */
+const API='https://script.google.com/macros/s/AKfycbyjgm1-m6O--c1mXlHhx3PPK_sx_rMNNtOWvfjaUUylmQrH9Up9OiO7kIe4r42URUCs/exec';
+/* ================================================================== */
+const S=(th,en)=>({th,en:en||th});
+const SC=[S('ต้องปรับปรุงมาก','Poor'),S('ดีมาก','Excellent')];
+const L={send:S('ส่งแบบประเมิน','Submit'),req:S('กรุณาตอบข้อที่มี * และให้คะแนนครบทุกข้อ','Please answer all rated items'),
+ leg:S('1 = ต้องปรับปรุงมาก, 5 = ดีมาก','1 = Poor, 5 = Excellent'),thx:S('ขอบคุณสำหรับความคิดเห็น','Thank you for your feedback'),
+ thx2:S('ผลจะถูกสรุปเป็นภาพรวมเพื่อนำไปพัฒนาต่อไป','Results are summarized and used to improve our service.'),
+ demo:S('โหมดทดลอง: ยังไม่ได้เชื่อมต่อ Google Sheets คำตอบจึงไม่ถูกบันทึก','Demo mode: not connected to Google Sheets, nothing was saved.')};
+const F={
+f1:{bi:1,title:S('ประเมินการให้บริการของ รปภ. ประจำปี 2569','Security Guard Service Evaluation 2026'),
+ sub:S('บริษัท รักษาความปลอดภัย ไอเอฟเอส จำกัด · ใช้เวลาประมาณ 2 นาที ไม่ต้องระบุชื่อ','IFS Security Co., Ltd. · About 2 minutes · Anonymous'),
+ info:[
+ {k:'role',req:1,q:S('ท่านเป็น','You are'),o:[S('พนักงาน','Employee'),S('แม่บ้าน','Housekeeping'),S('คนขับรถ','Driver'),S('ผู้รับเหมา','Contractor'),S('อื่นๆ','Other')]},
+ {k:'place',q:S('พบ รปภ. บ่อยที่สุดที่','Where do you meet guards most?'),o:[S('ป้อม 1','Gate 1'),S('ป้อม 2','Gate 2'),S('ลานจอดรถ','Parking area'),S('อาคารสำนักงาน','Office building'),S('พื้นที่ผลิต','Production area'),S('อื่นๆ','Other')]},
+ {k:'shift',q:S('กะที่พบ','Shift'),o:[S('กะเช้า','Day'),S('กะดึก','Night'),S('ทั้งสองกะ','Both')]}],
+ groups:[{t:S('ให้คะแนนการปฏิบัติงาน','Rate the guards'),a:'both',items:[
+ ['r1',S('บริการและมนุษยสัมพันธ์: ทักทายสุภาพ ยิ้มแย้ม พูดจาเหมาะสม','Service attitude: polite, friendly, appropriate manner')],
+ ['r2',S('ความพร้อมช่วยเหลือ: ให้ข้อมูลหรือประสานงานได้ถูกต้อง','Helpfulness: gives correct information and coordinates well')],
+ ['r3',S('ตรวจบุคคลและยานพาหนะ: ตามขั้นตอน ไม่ล่าช้าเกินไป','Checking people and vehicles: follows procedure, no unnecessary delay')],
+ ['r4',S('ปฏิบัติหน้าที่: อยู่ประจำจุด ไม่ใช้โทรศัพท์ขณะปฏิบัติงาน','Duty: stays at post, no phone use on duty')],
+ ['r5',S('การแต่งกายและบุคลิกภาพ: เครื่องแบบเรียบร้อย สะอาด','Appearance: neat, clean uniform')],
+ ['r6',S('ควบคุมการจราจรและการจอดรถ','Traffic and parking control')],
+ ['r7',S('รับมือสถานการณ์พิเศษ: ใจเย็น แจ้งเหตุถูกต้อง','Special situations: calm, reports correctly')],
+ ['r8',S('ความซื่อสัตย์และน่าเชื่อถือ','Honesty and trustworthiness')],
+ ['r9',S('ความพึงพอใจโดยรวม','Overall satisfaction')]]}],
+ com:[['cgood',S('สิ่งที่ รปภ. ทำได้ดี (ระบุจุดหรือกะได้)','What the guards did well'),'both'],['cfix',S('สิ่งที่อยากให้ปรับปรุง','What should improve'),'both'],['cinc',S('เหตุการณ์ที่ต้องการแจ้งเพิ่มเติม','Anything you want to report'),'both']]},
+f2:{bi:0,title:S('เสียงจาก รปภ. ประจำปี 2569'),sub:S('ประเมินหัวหน้างาน บริษัทต้นสังกัด และหน่วยงาน · ไม่ระบุตัวตน ไม่เก็บชื่อหรืออีเมล สรุปเป็นภาพรวมเท่านั้น'),
+ info:[{k:'shift',q:S('กะที่ปฏิบัติงานเป็นหลัก (ไม่บังคับ)'),o:[S('เช้า'),S('ดึก'),S('หมุนเวียน')]},{k:'tenure',q:S('อายุงาน (ไม่บังคับ)'),o:[S('น้อยกว่า 1 ปี'),S('1–3 ปี'),S('มากกว่า 3 ปี')]}],
+ groups:[
+ {t:S('Site Manager'),a:'ifs',items:[['rsm1',S('มอบหมายงานชัดเจนและเป็นธรรม')],['rsm2',S('ให้คำแนะนำและสอนงานได้ดี')],['rsm3',S('รับฟังความคิดเห็นและปัญหาหน้างาน')],['rsm4',S('ปฏิบัติต่อทีมด้วยความเคารพ ไม่ใช้อารมณ์')],['rsm5',S('จัดตารางงานและกะเหมาะสม')],['rsm6',S('เป็นแบบอย่างที่ดีในการทำงาน')],['rsm7',S('ช่วยเหลือเมื่อเกิดเหตุหรือปัญหา')]]},
+ {t:S('Senior Sup. / Supervisor / Asst. Sup.'),a:'ifs',items:[['rsp1',S('มอบหมายงานชัดเจนและเป็นธรรม')],['rsp2',S('ให้คำแนะนำและสอนงานได้ดี')],['rsp3',S('รับฟังความคิดเห็นและปัญหาหน้างาน')],['rsp4',S('ปฏิบัติต่อทีมด้วยความเคารพ ไม่ใช้อารมณ์')],['rsp5',S('จัดตารางงานและกะเหมาะสม')],['rsp6',S('เป็นแบบอย่างที่ดีในการทำงาน')],['rsp7',S('ช่วยเหลือเมื่อเกิดเหตุหรือปัญหา')]]},
+ {t:S('บริษัท รักษาความปลอดภัย ไอเอฟเอส จำกัด'),a:'ifs',items:[['rco1',S('จ่ายค่าจ้าง ค่าล่วงเวลา สวัสดิการ ตรงเวลาและถูกต้อง')],['rco2',S('จัดหาเครื่องแบบและอุปกรณ์ครบถ้วน')],['rco3',S('การฝึกอบรมและพัฒนาทักษะ')],['rco4',S('กำลังคนและชั่วโมงทำงานเหมาะสม')],['rco5',S('ช่องทางร้องเรียนและการตอบสนอง')],['rco6',S('ความมั่นคงและความเป็นธรรมในการทำงาน')],['rco7',S('ความพึงพอใจโดยรวมต่อบริษัท')]]},
+ {t:S('หน่วยงานที่ปฏิบัติงาน (Continental)'),a:'ctn',items:[['rws1',S('ความร่วมมือและการปฏิบัติของพนักงานต่อ รปภ.')],['rws2',S('สิ่งอำนวยความสะดวก (ป้อม จุดพัก น้ำดื่ม ห้องน้ำ)')],['rws3',S('ความปลอดภัยและสภาพแวดล้อมในการทำงาน')],['rws4',S('ความพึงพอใจโดยรวมต่อหน่วยงาน')]]}],
+ com:[['csm',S('ข้อเสนอแนะต่อ Site Manager'),'ifs'],['csp',S('ข้อเสนอแนะต่อ Senior Sup. / Supervisor / Asst. Sup.'),'ifs'],['cco',S('ข้อเสนอแนะต่อบริษัท ไอเอฟเอส'),'ifs'],['cws',S('ข้อเสนอแนะต่อหน่วยงาน (Continental)'),'ctn'],['curg',S('ปัญหาที่อยากให้แก้ไขเร่งด่วนที่สุด'),'both'],['cbet',S('สิ่งที่ทำให้ทำงานได้ดีขึ้น'),'both']]}};
+
+const app=document.getElementById('app');let lang=localStorage.lang||'th',cur='f1',A={},need=[];
+const lg=()=>F[cur]&&!F[cur].bi?'th':lang,t=o=>o[lg()]||o.th;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const langBtn=()=>`<div class=lang>${['th','en'].map(l=>`<button data-l=${l} class="${lang==l?'on':''}">${l.toUpperCase()}</button>`).join('')}</div>`;
+
+function home(){app.innerHTML=`<div class=hero><h1>Security Pulse</h1><p class=sub style="font-size:19px;color:var(--ink);margin:0 0 6px">แบบประเมิน รปภ. ประจำปี 2569</p><p class=sub>Continental Tyres · บริษัท รักษาความปลอดภัย ไอเอฟเอส จำกัด<br>Security Evaluation 2026</p></div>
+<a class=entry href="#/f1"><b>ประเมินการให้บริการของ รปภ.</b><span>สำหรับพนักงาน แม่บ้าน คนขับรถ ผู้รับเหมา · Rate the guards (TH/EN)</span></a>
+<a class="entry alt" href="#/f2"><b>เสียงจาก รปภ.</b><span>สำหรับเจ้าหน้าที่ รปภ. ประเมินหัวหน้าและบริษัท · ไม่ระบุตัวตน</span></a>
+<a class=link href="#/summary">ดูสรุปผล (เฉพาะผู้ได้รับสิทธิ์)</a>`}
+
+function form(id){cur=id;const f=F[id];need=[...f.info.filter(i=>i.req).map(i=>i.k),...f.groups.flatMap(g=>g.items.map(i=>i[0]))];
+app.innerHTML=`<div class=top><a class=back href="#/" aria-label=back>←</a>${f.bi?langBtn():''}</div><h1>${t(f.title)}</h1><p class=sub>${t(f.sub)}</p><div class=prog><i id=pg></i></div>
+${f.info.map(i=>`<section class=card><h3>${t(i.q)}${i.req?' *':''}</h3><div class=chips>${i.o.map(o=>`<button data-k=${i.k} data-v="${o.th}">${t(o)}</button>`).join('')}</div></section>`).join('')}
+${f.groups.map(g=>`<h2>${t(g.t)}</h2><p class=legend>${t(L.leg)}</p>`+g.items.map(([k,q])=>`<section class=card><p>${t(q)}</p><div class=rate role=radiogroup>${[1,2,3,4,5].map(n=>`<button data-k=${k} data-v=${n} class=s${n}>${n}</button>`).join('')}${f.bi?`<button data-k=${k} data-v=0 class=na>N/A</button>`:''}</div></section>`).join('')).join('')}
+<h2>${f.bi?(lang=='en'?'Comments (optional)':'ข้อเสนอแนะ (ไม่บังคับ)'):'ข้อเสนอแนะ (ไม่บังคับ)'}</h2>
+${f.com.map(([k,q])=>`<section class=card><h3>${t(q)}</h3><textarea data-c=${k} maxlength=800></textarea></section>`).join('')}
+<div class=bar><button class=send id=sb disabled>${t(L.send)}</button></div>`;
+for(const k in A){const b=app.querySelector(`[data-k=${k}][data-v="${A[k]}"]`);b&&b.classList.add('on')}
+app.querySelectorAll('[data-c]').forEach(x=>{x.value=A[x.dataset.c]||''});prog()}
+
+function prog(){const n=need.filter(k=>k in A).length,p=document.getElementById('pg'),b=document.getElementById('sb');if(p)p.style.width=n/need.length*100+'%';if(b)b.disabled=n<need.length}
+
+async function send(){const f=F[cur],a={...A};app.querySelectorAll('[data-c]').forEach(x=>{if(x.value.trim())a[x.dataset.c]=x.value.trim()});
+let demo=!API;if(API){try{await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({form:cur,a})})}catch(e){alert('ส่งไม่สำเร็จ กรุณาลองใหม่ / Could not send, please retry');return}}
+A={};app.innerHTML=`<div class=thanks><div class=big>${t(L.thx)}</div><p class=sub>${t(L.thx2)}</p>${demo?`<p class=note>${t(L.demo)}</p>`:''}<a class=link href="#/">← หน้าแรก / Home</a></div>`}
+
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.l){lang=b.dataset.l;localStorage.lang=lang;form(cur)}
+else if(b.dataset.k){A[b.dataset.k]=b.dataset.v;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));prog()}
+else if(b.id=='sb')send();else if(b.dataset.v2){V=b.dataset.v2;drawSum()}else if(b.id=='pr')print()});
+
+/* ===== Summary ===== */
+let D,V='all';
+const demoData=()=>{const mk=(g,s)=>{let i=0;const o={};g.forEach(x=>x.items.forEach(([k])=>{o[k]=Math.min(4.9,3.3+((i++*7+s)%16)/10)}));return o};
+ return{f1:{n:42,avg:mk(F.f1.groups,3),roles:{'พนักงาน':22,'แม่บ้าน':8,'คนขับรถ':7,'ผู้รับเหมา':5},comments:{cgood:['ตัวอย่าง: ทักทายสุภาพทุกเช้า'],cfix:['ตัวอย่าง: ช่วงเร่งด่วนหน้าป้อม 2 รถติด']}},
+ f2:{n:18,avg:mk(F.f2.groups,5),roles:{},comments:{curg:['ตัวอย่าง: ต้องการจุดพักเพิ่มเติม'],cws:['ตัวอย่าง: ขอที่กันฝนที่ป้อม 2']}}}};
+async function summary(){app.innerHTML='<p class=sub>กำลังโหลด…</p>';
+ if(!API){D=demoData();return drawSum(true)}
+ let k=sessionStorage.k||prompt('รหัสดูสรุปผล');if(!k){location.hash='#/';return}
+ try{const r=await (await fetch(API+'?key='+encodeURIComponent(k))).json();if(r.error){sessionStorage.removeItem('k');app.innerHTML='<p class=note>รหัสไม่ถูกต้อง</p><a class=link href="#/">← กลับ</a>';return}sessionStorage.k=k;D=r;drawSum()}
+ catch(e){app.innerHTML='<p class=note>โหลดข้อมูลไม่สำเร็จ</p><a class=link href="#/">← กลับ</a>'}}
+function drawSum(demo){cur='';const vis=a=>V=='all'||a=='both'||a==V;
+ const col=v=>v>=4.5?'#0E8F83':v>=4?'#5FAE68':v>=3.5?'#E6B422':v>=3?'#E8873A':'#D64545';
+ const block=(fk,g)=>{const d=D[fk];const vals=g.items.map(([k,q])=>[q,d.avg[k]]).filter(x=>x[1]);if(!vals.length)return'';const low=[...vals].sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0]);
+  return`<section class=card><h3>${t(g.t)}</h3>${vals.map(([q,v])=>`<div class="row${low.includes(q)&&vals.length>3?' low':''}"><span class=t>${esc(q.th)}</span><div class=trk><i style="width:${v/5*100}%;background:${col(v)}"></i></div><b>${v.toFixed(2)}</b></div>`).join('')}</section>`};
+ const ov=D.f1.avg.r9||0,tabs=[['all','ทั้งหมด'],['ifs','รายงานสำหรับ IFS'],['ctn','รายงานสำหรับ Continental']];
+ let h=`<div class=top><a class=back href="#/">←</a><button class="link noprint" id=pr>พิมพ์ / บันทึก PDF</button></div><h1>Security Pulse<br>สรุปผลการประเมิน ประจำปี 2569</h1>${demo?'<p class=note>ข้อมูลตัวอย่างเพื่อดูรูปแบบ (ยังไม่ได้ตั้งค่า API)</p>':''}
+ <div class="chips tabs">${tabs.map(([k,n])=>`<button data-v2=${k} class="${V==k?'on':''}">${n}</button>`).join('')}</div>
+ <div class=kpis><div class=ring style="--p:${ov/5*100}"><b>${ov?ov.toFixed(1):'–'}</b></div><div><b class=big>ความพึงพอใจโดยรวมต่อ รปภ.</b><small>จากเต็ม 5 · ผู้ประเมิน ${D.f1.n} คน</small><small>รปภ. ตอบแบบประเมิน ${D.f2.n} คน</small></div></div>`;
+ if(vis('both')){h+='<h2>ผู้ใช้บริการประเมิน รปภ.</h2>'+block('f1',F.f1.groups[0]);const R=D.f1.roles,tot=Object.values(R).reduce((a,b)=>a+b,0);if(tot)h+=`<section class=card><h3>ผู้ตอบแบ่งตามกลุ่ม</h3>${Object.entries(R).map(([k,v])=>`<div class=row><span class=t>${esc(k)}</span><div class=trk><i style="width:${v/tot*100}%;background:var(--ink)"></i></div><b>${v}</b></div>`).join('')}</section>`}
+ h+='<h2>รปภ. ประเมินหัวหน้าและบริษัท</h2>'+F.f2.groups.filter(g=>vis(g.a)).map(g=>block('f2',g)).join('');
+ h+='<h2>ข้อเสนอแนะ</h2>';
+ ['f1','f2'].forEach(fk=>F[fk].com.forEach(([k,q,a])=>{if(!vis(a))return;const c=(D[fk].comments||{})[k]||[];if(c.length)h+=`<section class=card><h3>${esc(q.th)}</h3>${c.map(x=>`<div class=q>${esc(x)}</div>`).join('')}</section>`}));
+ app.innerHTML=h}
+
+function route(){const r=location.hash.slice(2);if(r=='f1'||r=='f2'){A={};form(r)}else if(r=='summary')summary();else{cur='';home()}scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script></body></html>
