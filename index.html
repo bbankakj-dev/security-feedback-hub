@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Security Pulse 2569</title>
+<title>Security Feedback Hub 2569</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#12233F;--bg:#F3F5F8;--card:#fff;--line:#DDE3EA;--amber:#F2A900;--teal:#0E8F83;--mut:#5B6B80;color-scheme:light}
@@ -28,6 +28,7 @@ h1{font-size:28px;line-height:1.25;margin:14px 0 4px}h2{font-size:19px;margin:28
 .rate .on{color:#fff;border-color:transparent}.rate .na.on{background:var(--mut)}
 button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .legend{font-size:14px;color:var(--mut);margin:0 0 10px}
+input[type=password]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;margin:0 0 12px}
 textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical}
 .prog{position:sticky;top:0;z-index:5;height:6px;background:var(--line);margin:0 -16px}.prog i{display:block;height:100%;width:0;background:var(--amber);transition:width .25s}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px}
@@ -53,6 +54,7 @@ textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius
 <script>
 /* ===== ตั้งค่า: วาง URL ของ Google Apps Script (Web app) ตรงนี้ ===== */
 const API='https://script.google.com/macros/s/AKfycbyjgm1-m6O--c1mXlHhx3PPK_sx_rMNNtOWvfjaUUylmQrH9Up9OiO7kIe4r42URUCs/exec';
+const OPEN={f1:true,f2:true,f3:true}; // true = เปิดรับ, false = ปิดรับ (ซ่อนหัวข้อนั้นจากหน้าแรก)
 /* ================================================================== */
 const S=(th,en)=>({th,en:en||th});
 const SC=[S('ต้องปรับปรุงมาก','Poor'),S('ดีมาก','Excellent')];
@@ -85,24 +87,34 @@ f2:{bi:0,title:S('เสียงจาก รปภ. ประจำปี 2569
  {t:S('Senior Sup. / Supervisor / Asst. Sup.'),a:'ifs',items:[['rsp1',S('มอบหมายงานชัดเจนและเป็นธรรม')],['rsp2',S('ให้คำแนะนำและสอนงานได้ดี')],['rsp3',S('รับฟังความคิดเห็นและปัญหาหน้างาน')],['rsp4',S('ปฏิบัติต่อทีมด้วยความเคารพ ไม่ใช้อารมณ์')],['rsp5',S('จัดตารางงานและกะเหมาะสม')],['rsp6',S('เป็นแบบอย่างที่ดีในการทำงาน')],['rsp7',S('ช่วยเหลือเมื่อเกิดเหตุหรือปัญหา')]]},
  {t:S('บริษัท รักษาความปลอดภัย ไอเอฟเอส จำกัด'),a:'ifs',items:[['rco1',S('จ่ายค่าจ้าง ค่าล่วงเวลา สวัสดิการ ตรงเวลาและถูกต้อง')],['rco2',S('จัดหาเครื่องแบบและอุปกรณ์ครบถ้วน')],['rco3',S('การฝึกอบรมและพัฒนาทักษะ')],['rco4',S('กำลังคนและชั่วโมงทำงานเหมาะสม')],['rco5',S('ช่องทางร้องเรียนและการตอบสนอง')],['rco6',S('ความมั่นคงและความเป็นธรรมในการทำงาน')],['rco7',S('ความพึงพอใจโดยรวมต่อบริษัท')]]},
  {t:S('หน่วยงานที่ปฏิบัติงาน (Continental)'),a:'ctn',items:[['rws1',S('ความร่วมมือและการปฏิบัติของพนักงานต่อ รปภ.')],['rws2',S('สิ่งอำนวยความสะดวก (ป้อม จุดพัก น้ำดื่ม ห้องน้ำ)')],['rws3',S('ความปลอดภัยและสภาพแวดล้อมในการทำงาน')],['rws4',S('ความพึงพอใจโดยรวมต่อหน่วยงาน')]]}],
- com:[['csm',S('ข้อเสนอแนะต่อ Site Manager'),'ifs'],['csp',S('ข้อเสนอแนะต่อ Senior Sup. / Supervisor / Asst. Sup.'),'ifs'],['cco',S('ข้อเสนอแนะต่อบริษัท ไอเอฟเอส'),'ifs'],['cws',S('ข้อเสนอแนะต่อหน่วยงาน (Continental)'),'ctn'],['curg',S('ปัญหาที่อยากให้แก้ไขเร่งด่วนที่สุด'),'both'],['cbet',S('สิ่งที่ทำให้ทำงานได้ดีขึ้น'),'both']]}};
+ com:[['csm',S('ข้อเสนอแนะต่อ Site Manager'),'ifs'],['csp',S('ข้อเสนอแนะต่อ Senior Sup. / Supervisor / Asst. Sup.'),'ifs'],['cco',S('ข้อเสนอแนะต่อบริษัท ไอเอฟเอส'),'ifs'],['cws',S('ข้อเสนอแนะต่อหน่วยงาน (Continental)'),'ctn'],['curg',S('ปัญหาที่อยากให้แก้ไขเร่งด่วนที่สุด'),'both'],['cbet',S('สิ่งที่ทำให้ทำงานได้ดีขึ้น'),'both']]},
+f3:{bi:1,title:S('ข้อเสนอแนะและร้องเรียน','Suggestions & Complaints'),sub:S('ทุกท่านส่งได้ ไม่จำเป็นต้องระบุชื่อ ข้อมูลใช้เพื่อการปรับปรุงเท่านั้น','Open to everyone. Name is optional. Used only for improvement.'),comH:S('รายละเอียด','Details'),
+ info:[
+ {k:'type',req:1,q:S('ประเภท','Type'),o:[S('ข้อเสนอแนะ','Suggestion'),S('ร้องเรียน','Complaint'),S('ชื่นชม','Compliment'),S('อื่นๆ','Other')]},
+ {k:'about',req:1,q:S('เกี่ยวกับ','Regarding'),o:[S('การปฏิบัติงานของ รปภ.','Guard performance'),S('หัวหน้า รปภ.','Guard supervisor'),S('บริษัทรักษาความปลอดภัย','Security company'),S('สถานที่/อุปกรณ์/ระบบ','Facilities / equipment / system'),S('อื่นๆ','Other')]},
+ {k:'urg',q:S('ความเร่งด่วน','Urgency'),o:[S('ทั่วไป','Normal'),S('ควรรีบแก้','Needs attention soon'),S('เร่งด่วนมาก','Urgent')]}],
+ groups:[],
+ com:[['cdetail',S('เล่ารายละเอียด','Tell us more'),'both',1],['cwhere',S('สถานที่ วัน-เวลา (ถ้ามี)','Place, date and time (if any)'),'both'],['xcontact',S('ช่องทางติดต่อกลับ (ไม่บังคับ — ใส่เฉพาะถ้าต้องการให้ติดต่อกลับ)','Contact for follow-up (optional)'),'none']]}};
 
 const app=document.getElementById('app');let lang=localStorage.lang||'th',cur='f1',A={},need=[];
 const lg=()=>F[cur]&&!F[cur].bi?'th':lang,t=o=>o[lg()]||o.th;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const langBtn=()=>`<div class=lang>${['th','en'].map(l=>`<button data-l=${l} class="${lang==l?'on':''}">${l.toUpperCase()}</button>`).join('')}</div>`;
 
-function home(){app.innerHTML=`<div class=hero><h1>Security Pulse</h1><p class=sub style="font-size:19px;color:var(--ink);margin:0 0 6px">แบบประเมิน รปภ. ประจำปี 2569</p><p class=sub>Continental Tyres · บริษัท รักษาความปลอดภัย ไอเอฟเอส จำกัด<br>Security Evaluation 2026</p></div>
-<a class=entry href="#/f1"><b>ประเมินการให้บริการของ รปภ.</b><span>สำหรับพนักงาน แม่บ้าน คนขับรถ ผู้รับเหมา · Rate the guards (TH/EN)</span></a>
-<a class="entry alt" href="#/f2"><b>เสียงจาก รปภ.</b><span>สำหรับเจ้าหน้าที่ รปภ. ประเมินหัวหน้าและบริษัท · ไม่ระบุตัวตน</span></a>
+function home(){const c=(id,cls,th,sub)=>OPEN[id]?`<a class="entry ${cls}" href="#/${id}"><b>${th}</b><span>${sub}</span></a>`:'';
+app.innerHTML=`<div class=hero><h1>Security Feedback Hub</h1><p class=sub style="font-size:19px;color:var(--ink);margin:0 0 6px">แบบประเมิน รปภ. ประจำปี 2569 · Security Evaluation 2026</p><p class=sub>Continental Tyres · บริษัท รักษาความปลอดภัย ไอเอฟเอส จำกัด</p></div>
+${OPEN.f1||OPEN.f2||OPEN.f3?'':'<p class=note>ขณะนี้ปิดรับการประเมินแล้ว ขอบคุณทุกท่าน · The evaluation is now closed. Thank you.</p>'}
+${c('f1','','ประเมินการให้บริการของ รปภ. · Rate our Security Guards','สำหรับพนักงาน แม่บ้าน คนขับรถ ผู้รับเหมา · For employees, housekeeping, drivers and contractors (TH/EN)')}
+${c('f2','alt','เสียงจาก รปภ.','สำหรับเจ้าหน้าที่ รปภ. ประเมินหัวหน้าและบริษัท · ต้องใช้รหัสผ่าน · ไม่ระบุตัวตน')}
+${c('f3','alt','ข้อเสนอแนะและร้องเรียน · Suggestions & Complaints','ทุกคนส่งได้ ไม่จำเป็นต้องระบุชื่อ · Open to everyone, name optional')}
 <a class=link href="#/summary">ดูสรุปผล (เฉพาะผู้ได้รับสิทธิ์)</a>`}
 
-function form(id){cur=id;const f=F[id];need=[...f.info.filter(i=>i.req).map(i=>i.k),...f.groups.flatMap(g=>g.items.map(i=>i[0]))];
+function form(id){cur=id;const f=F[id];need=[...f.info.filter(i=>i.req).map(i=>i.k),...f.groups.flatMap(g=>g.items.map(i=>i[0])),...f.com.filter(c=>c[3]).map(c=>c[0])];
 app.innerHTML=`<div class=top><a class=back href="#/" aria-label=back>←</a>${f.bi?langBtn():''}</div><h1>${t(f.title)}</h1><p class=sub>${t(f.sub)}</p><div class=prog><i id=pg></i></div>
 ${f.info.map(i=>`<section class=card><h3>${t(i.q)}${i.req?' *':''}</h3><div class=chips>${i.o.map(o=>`<button data-k=${i.k} data-v="${o.th}">${t(o)}</button>`).join('')}</div></section>`).join('')}
 ${f.groups.map(g=>`<h2>${t(g.t)}</h2><p class=legend>${t(L.leg)}</p>`+g.items.map(([k,q])=>`<section class=card><p>${t(q)}</p><div class=rate role=radiogroup>${[1,2,3,4,5].map(n=>`<button data-k=${k} data-v=${n} class=s${n}>${n}</button>`).join('')}${f.bi?`<button data-k=${k} data-v=0 class=na>N/A</button>`:''}</div></section>`).join('')).join('')}
-<h2>${f.bi?(lang=='en'?'Comments (optional)':'ข้อเสนอแนะ (ไม่บังคับ)'):'ข้อเสนอแนะ (ไม่บังคับ)'}</h2>
-${f.com.map(([k,q])=>`<section class=card><h3>${t(q)}</h3><textarea data-c=${k} maxlength=800></textarea></section>`).join('')}
+<h2>${f.comH?t(f.comH):(f.bi&&lang=='en'?'Comments (optional)':'ข้อเสนอแนะ (ไม่บังคับ)')}</h2>
+${f.com.map(([k,q,a,r])=>`<section class=card><h3>${t(q)}${r?' *':''}</h3><textarea data-c=${k} maxlength=800></textarea></section>`).join('')}
 <div class=bar><button class=send id=sb disabled>${t(L.send)}</button></div>`;
 for(const k in A){const b=app.querySelector(`[data-k=${k}][data-v="${A[k]}"]`);b&&b.classList.add('on')}
 app.querySelectorAll('[data-c]').forEach(x=>{x.value=A[x.dataset.c]||''});prog()}
@@ -110,18 +122,24 @@ app.querySelectorAll('[data-c]').forEach(x=>{x.value=A[x.dataset.c]||''});prog()
 function prog(){const n=need.filter(k=>k in A).length,p=document.getElementById('pg'),b=document.getElementById('sb');if(p)p.style.width=n/need.length*100+'%';if(b)b.disabled=n<need.length}
 
 async function send(){const f=F[cur],a={...A};app.querySelectorAll('[data-c]').forEach(x=>{if(x.value.trim())a[x.dataset.c]=x.value.trim()});
-let demo=!API;if(API){try{await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({form:cur,a})})}catch(e){alert('ส่งไม่สำเร็จ กรุณาลองใหม่ / Could not send, please retry');return}}
+let demo=!API;if(API){try{await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({form:cur,a,pass:sessionStorage.gp||''})})}catch(e){alert('ส่งไม่สำเร็จ กรุณาลองใหม่ / Could not send, please retry');return}}
 A={};app.innerHTML=`<div class=thanks><div class=big>${t(L.thx)}</div><p class=sub>${t(L.thx2)}</p>${demo?`<p class=note>${t(L.demo)}</p>`:''}<a class=link href="#/">← หน้าแรก / Home</a></div>`}
 
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.l){lang=b.dataset.l;localStorage.lang=lang;form(cur)}
 else if(b.dataset.k){A[b.dataset.k]=b.dataset.v;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));prog()}
-else if(b.id=='sb')send();else if(b.dataset.v2){V=b.dataset.v2;drawSum()}else if(b.id=='pr')print()});
+else if(b.id=='sb')send();else if(b.dataset.v2){V=b.dataset.v2;drawSum()}else if(b.id=='pr')print();else if(b.id=='gb')chk()});
 
+app.addEventListener('input',e=>{const c=e.target.dataset.c;if(c){const v=e.target.value.trim();v?A[c]=v:delete A[c];prog()}});
+app.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='gp')chk()});
+function gate(){cur='f2';app.innerHTML=`<div class=top><a class=back href="#/">←</a></div><h1>เสียงจาก รปภ.</h1><p class=sub>สำหรับเจ้าหน้าที่ รปภ. เท่านั้น กรอกรหัสผ่านเพื่อเข้าแบบประเมิน (ยังคงไม่ระบุตัวตน)</p><section class=card><input id=gp type=password autocomplete=off placeholder="รหัสผ่าน" aria-label="รหัสผ่าน"><p class=note id=ge hidden></p><button class=send id=gb>เข้าสู่แบบประเมิน</button></section>`}
+async function chk(){const p=document.getElementById('gp').value,e=document.getElementById('ge');if(!p)return;e.hidden=true;
+ try{const r=await (await fetch(API+'?action=chk&pass='+encodeURIComponent(p))).json();if(r.ok){sessionStorage.gp=p;form('f2')}else{e.textContent='รหัสผ่านไม่ถูกต้อง';e.hidden=false}}catch(x){e.textContent='ตรวจสอบรหัสไม่สำเร็จ กรุณาลองใหม่';e.hidden=false}}
 /* ===== Summary ===== */
 let D,V='all';
 const demoData=()=>{const mk=(g,s)=>{let i=0;const o={};g.forEach(x=>x.items.forEach(([k])=>{o[k]=Math.min(4.9,3.3+((i++*7+s)%16)/10)}));return o};
  return{f1:{n:42,avg:mk(F.f1.groups,3),roles:{'พนักงาน':22,'แม่บ้าน':8,'คนขับรถ':7,'ผู้รับเหมา':5},comments:{cgood:['ตัวอย่าง: ทักทายสุภาพทุกเช้า'],cfix:['ตัวอย่าง: ช่วงเร่งด่วนหน้าป้อม 2 รถติด']}},
+ f3:{n:9,avg:{},info:{type:{'ข้อเสนอแนะ':5,'ร้องเรียน':2,'ชื่นชม':2},about:{'การปฏิบัติงานของ รปภ.':4,'สถานที่/อุปกรณ์/ระบบ':5},urg:{'ทั่วไป':6,'ควรรีบแก้':2,'เร่งด่วนมาก':1}},comments:{cdetail:['ตัวอย่าง: อยากให้มีไฟส่องสว่างเพิ่มที่ลานจอดรถ']}},
  f2:{n:18,avg:mk(F.f2.groups,5),roles:{},comments:{curg:['ตัวอย่าง: ต้องการจุดพักเพิ่มเติม'],cws:['ตัวอย่าง: ขอที่กันฝนที่ป้อม 2']}}}};
 async function summary(){app.innerHTML='<p class=sub>กำลังโหลด…</p>';
  if(!API){D=demoData();return drawSum(true)}
@@ -133,15 +151,19 @@ function drawSum(demo){cur='';const vis=a=>V=='all'||a=='both'||a==V;
  const block=(fk,g)=>{const d=D[fk];const vals=g.items.map(([k,q])=>[q,d.avg[k]]).filter(x=>x[1]);if(!vals.length)return'';const low=[...vals].sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0]);
   return`<section class=card><h3>${t(g.t)}</h3>${vals.map(([q,v])=>`<div class="row${low.includes(q)&&vals.length>3?' low':''}"><span class=t>${esc(q.th)}</span><div class=trk><i style="width:${v/5*100}%;background:${col(v)}"></i></div><b>${v.toFixed(2)}</b></div>`).join('')}</section>`};
  const ov=D.f1.avg.r9||0,tabs=[['all','ทั้งหมด'],['ifs','รายงานสำหรับ IFS'],['ctn','รายงานสำหรับ Continental']];
- let h=`<div class=top><a class=back href="#/">←</a><button class="link noprint" id=pr>พิมพ์ / บันทึก PDF</button></div><h1>Security Pulse<br>สรุปผลการประเมิน ประจำปี 2569</h1>${demo?'<p class=note>ข้อมูลตัวอย่างเพื่อดูรูปแบบ (ยังไม่ได้ตั้งค่า API)</p>':''}
+ let h=`<div class=top><a class=back href="#/">←</a><button class="link noprint" id=pr>พิมพ์ / บันทึก PDF</button></div><h1>Security Feedback Hub<br>สรุปผลประจำปี 2569</h1>${demo?'<p class=note>ข้อมูลตัวอย่างเพื่อดูรูปแบบ (ยังไม่ได้ตั้งค่า API)</p>':''}
  <div class="chips tabs">${tabs.map(([k,n])=>`<button data-v2=${k} class="${V==k?'on':''}">${n}</button>`).join('')}</div>
- <div class=kpis><div class=ring style="--p:${ov/5*100}"><b>${ov?ov.toFixed(1):'–'}</b></div><div><b class=big>ความพึงพอใจโดยรวมต่อ รปภ.</b><small>จากเต็ม 5 · ผู้ประเมิน ${D.f1.n} คน</small><small>รปภ. ตอบแบบประเมิน ${D.f2.n} คน</small></div></div>`;
- if(vis('both')){h+='<h2>ผู้ใช้บริการประเมิน รปภ.</h2>'+block('f1',F.f1.groups[0]);const R=D.f1.roles,tot=Object.values(R).reduce((a,b)=>a+b,0);if(tot)h+=`<section class=card><h3>ผู้ตอบแบ่งตามกลุ่ม</h3>${Object.entries(R).map(([k,v])=>`<div class=row><span class=t>${esc(k)}</span><div class=trk><i style="width:${v/tot*100}%;background:var(--ink)"></i></div><b>${v}</b></div>`).join('')}</section>`}
+ <div class=kpis><div class=ring style="--p:${ov/5*100}"><b>${ov?ov.toFixed(1):'–'}</b></div><div><b class=big>ความพึงพอใจโดยรวมต่อ รปภ.</b><small>จากเต็ม 5 · ผู้ประเมิน ${D.f1.n} คน</small><small>รปภ. ตอบแบบประเมิน ${D.f2.n} คน</small>${D.f3?`<small>ข้อเสนอแนะ/ร้องเรียน ${D.f3.n} เรื่อง</small>`:''}</div></div>`;
+ if(vis('both')){h+='<h2>ผู้ใช้บริการประเมิน รปภ.</h2>'+block('f1',F.f1.groups[0]);const R=(D.f1.info||{}).role||D.f1.roles||{},tot=Object.values(R).reduce((a,b)=>a+b,0);if(tot)h+=`<section class=card><h3>ผู้ตอบแบ่งตามกลุ่ม</h3>${Object.entries(R).map(([k,v])=>`<div class=row><span class=t>${esc(k)}</span><div class=trk><i style="width:${v/tot*100}%;background:var(--ink)"></i></div><b>${v}</b></div>`).join('')}</section>`}
  h+='<h2>รปภ. ประเมินหัวหน้าและบริษัท</h2>'+F.f2.groups.filter(g=>vis(g.a)).map(g=>block('f2',g)).join('');
+ if(D.f3&&D.f3.n){const I=D.f3.info||{};h+='<h2>ข้อเสนอแนะและร้องเรียน</h2>'+[['type','ประเภท'],['about','เกี่ยวกับ'],['urg','ความเร่งด่วน']].map(([k,n])=>{const R=I[k]||{},tt=Object.values(R).reduce((a,b)=>a+b,0);return tt?`<section class=card><h3>${n}</h3>${Object.entries(R).map(([x,v])=>`<div class=row><span class=t>${esc(x)}</span><div class=trk><i style="width:${v/tt*100}%;background:${x=='ร้องเรียน'||x=='เร่งด่วนมาก'?'#D64545':'var(--ink)'}"></i></div><b>${v}</b></div>`).join('')}</section>`:''}).join('')}
  h+='<h2>ข้อเสนอแนะ</h2>';
- ['f1','f2'].forEach(fk=>F[fk].com.forEach(([k,q,a])=>{if(!vis(a))return;const c=(D[fk].comments||{})[k]||[];if(c.length)h+=`<section class=card><h3>${esc(q.th)}</h3>${c.map(x=>`<div class=q>${esc(x)}</div>`).join('')}</section>`}));
+ ['f1','f2','f3'].forEach(fk=>F[fk].com.forEach(([k,q,a])=>{if(!vis(a))return;const c=((D[fk]||{}).comments||{})[k]||[];if(c.length)h+=`<section class=card><h3>${esc(q.th)}</h3>${c.map(x=>`<div class=q>${esc(x)}</div>`).join('')}</section>`}));
  app.innerHTML=h}
 
-function route(){const r=location.hash.slice(2);if(r=='f1'||r=='f2'){A={};form(r)}else if(r=='summary')summary();else{cur='';home()}scrollTo(0,0)}
+function route(){const r=location.hash.slice(2);
+ if(F[r]){A={};if(!OPEN[r]){cur='';app.innerHTML=`<div class=top><a class=back href="#/">←</a></div><div class=thanks><div class=big>ปิดรับการประเมินแล้ว<br>Closed</div><p class=sub>ขอบคุณสำหรับความร่วมมือ · Thank you</p></div>`}
+ else if(r=='f2'&&API&&!sessionStorage.gp)gate();else form(r)}
+ else if(r=='summary')summary();else{cur='';home()}scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 </script></body></html>
