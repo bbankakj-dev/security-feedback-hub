@@ -4,21 +4,46 @@
 <title>Security Feedback Hub 2569</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0E2233;--bg:#E9F1F1;--card:#fff;--line:#D3DEDE;--amber:#F2A900;--teal:#00907B;--brand:#00B195;--mut:#556B73;--logo:url(data:image/png;base64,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);color-scheme:light}
-body::before{content:'';position:fixed;right:-70px;bottom:-50px;width:440px;height:400px;background:var(--logo) center/contain no-repeat;opacity:.07;pointer-events:none;z-index:0}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#CFEAE6 0,var(--bg) 380px) no-repeat var(--bg);color:var(--ink);font:16px/1.55 Sarabun,sans-serif}
+:root{--ink:#0E2233;--bg:#E9F1F1;--card:#fff;--line:#D3DEDE;--amber:#F2A900;--teal:#00907B;--brand:#00B195;--mut:#496069;--logo:url(data:image/png;base64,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);color-scheme:light}
+body::before{content:'';position:fixed;right:-70px;bottom:-50px;width:440px;height:400px;background:var(--logo) center/contain no-repeat;opacity:.075;mix-blend-mode:multiply;pointer-events:none;z-index:0}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#CFEAE6 0,var(--bg) 380px) no-repeat var(--bg);color:var(--ink);font:16px/1.55 Sarabun,sans-serif}
 h1,h2,h3,.big{font-family:Prompt,Sarabun,sans-serif;margin:0}
 .tread{height:16px;background:repeating-linear-gradient(115deg,var(--ink) 0 12px,var(--brand) 12px 16px)}
-#app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:20px 16px 90px}
-h1{font-size:28px;line-height:1.25;margin:14px 0 4px}h2{font-size:18px;margin:26px 0 12px;background:linear-gradient(90deg,var(--teal),#0B5E58);color:#fff;border-radius:12px;padding:10px 14px}h3{font-size:16px;margin-bottom:10px}
+#app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:28px;line-height:1.25;margin:14px 0 4px}
+h2{font-size:18px;margin:26px 0 12px;background:linear-gradient(90deg,var(--teal),#0B5E58);color:#fff;border-radius:12px;padding:10px 14px}
+h3{font-size:16px;margin-bottom:10px}
 .sub{color:var(--mut);margin:0 0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}
-.card{border-left:5px solid var(--brand)}.card.info{border-left-color:var(--amber);background:#FFFBF0}.card.cm{border-left-color:var(--teal);background:#F2FAF8}.card p{margin:0 0 12px}.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:600 14px Prompt,sans-serif;margin-right:8px;font-style:normal}
-.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,var(--ink) 0,#0A4B4A 100%);color:#fff;border-radius:20px;padding:22px;margin:6px 0 16px}.hero h1{font-size:30px;margin:0 0 4px;color:#fff}.lg{width:84px;height:84px;flex:none;border-radius:50%;background:#fff var(--logo) center/86% no-repeat}.fh{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--ink),#0A4B4A);color:#fff;border-radius:18px;padding:14px 16px;margin:8px 0 12px}.fh .lg{width:52px;height:52px}.fh h1{font-size:22px;margin:0 0 2px;color:#fff}.fh p{margin:0;opacity:.8;font-size:14px}.hs{margin:0 0 4px;font-size:17px}.hs2{margin:0;opacity:.75;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:14px;padding:16px;margin:0 0 12px;transition:box-shadow .25s,border-color .25s}
+.card.info{border-left-color:var(--amber);background:#FFFBF0}
+.card.cm{border-left-color:var(--teal);background:#F2FAF8}
+.card.missing-focus{box-shadow:0 0 0 3px var(--amber),0 6px 20px rgba(242,169,0,.22)}
+.card p{margin:0 0 12px}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:600 14px Prompt,sans-serif;margin-right:8px;font-style:normal}
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,var(--ink) 0,#0A4B4A 100%);color:#fff;border-radius:20px;padding:22px;margin:6px 0 16px}
+.hero h1{font-size:30px;margin:0 0 4px;color:#fff}
+.lg{width:84px;height:84px;flex:none;border-radius:50%;background:#fff var(--logo) center/86% no-repeat}
+.fh{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--ink),#0A4B4A);color:#fff;border-radius:18px;padding:14px 16px;margin:8px 0 12px}
+.fh .lg{width:52px;height:52px}
+.fh h1{font-size:22px;margin:0 0 2px;color:#fff}
+.fh p{margin:0;opacity:.88;font-size:14px}
+.hs{margin:0 0 4px;font-size:17px}
+.hs2{margin:0;opacity:.82;font-size:14px}
 .entry{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:linear-gradient(135deg,var(--teal),#006456);color:#fff;border:0;border-radius:18px;padding:22px;margin:0 0 12px;font:inherit;cursor:pointer;text-decoration:none}
-.entry b{font:700 19px/1.3 Prompt,sans-serif;display:block}.entry span{display:block;opacity:.85;margin-top:2px}.entry:active{transform:scale(.98)}.ic{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:24px;font-style:normal}.alt2 .ic{background:#E1F4F0}.go{display:inline-block;margin-top:12px;background:#fff;color:var(--ink);font-style:normal;font-weight:600;padding:7px 16px;border-radius:999px;font-size:15px}.go:after{content:" ›";font-weight:700}.alt2 .go{background:var(--teal);color:#fff}.hint{font-size:15px;font-weight:600;margin:4px 0 12px}
-.entry.alt{background:var(--ink);color:#fff}.entry.alt2{background:#fff;color:var(--ink);border:2px solid var(--teal)}
-.link{color:var(--mut);text-decoration:underline;display:inline-block;margin-top:8px;background:none;border:0;font:inherit;cursor:pointer}
+.entry b{font:700 19px/1.3 Prompt,sans-serif;display:block}
+.entry span{display:block;opacity:.9;margin-top:2px}
+.entry:active{transform:scale(.98)}
+.ic{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:24px;font-style:normal}
+.alt2 .ic{background:#E1F4F0}
+.go{display:inline-block;margin-top:12px;background:#fff;color:var(--ink);font-style:normal;font-weight:600;padding:7px 16px;border-radius:999px;font-size:15px}
+.go:after{content:" ›";font-weight:700}
+.alt2 .go{background:var(--teal);color:#fff}
+.hint{font-size:15px;font-weight:600;margin:4px 0 12px}
+.entry.alt{background:var(--ink);color:#fff}
+.entry.alt2{background:#fff;color:var(--ink);border:2px solid var(--teal)}
+.link{color:#27424B;text-decoration:underline;font-weight:600;display:inline-block;margin-top:10px;background:none;border:0;font:inherit;cursor:pointer;padding:4px 0}
+.link:hover{color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button,.lang button{border:1.5px solid #B7DCD5;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;color:var(--ink)}
 .chips button.on,.lang button.on{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -28,45 +53,69 @@ h1{font-size:28px;line-height:1.25;margin:14px 0 4px}h2{font-size:18px;margin:26
 .rate .s1{background:#FDEEEE;border-color:#F0B4B4}.rate .s2{background:#FEF1E6;border-color:#F3C9A3}.rate .s3{background:#FDF6DC;border-color:#EBD98A}.rate .s4{background:#EAF6EA;border-color:#B5DDB8}.rate .s5{background:#E2F5F1;border-color:#92D3C7}
 .rate .s1.on{background:#D64545}.rate .s2.on{background:#E8873A}.rate .s3.on{background:#E6B422;color:var(--ink)}.rate .s4.on{background:#5FAE68}.rate .s5.on{background:var(--teal)}
 .rate .on{color:#fff;border-color:transparent}.rate .na.on{background:var(--mut)}
-button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .legend{font-size:14px;color:var(--ink);background:#FFF1C9;border-radius:999px;padding:5px 14px;display:inline-block;margin:0 0 12px}
-input[type=password]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;margin:0 0 12px}
+.pw-wrap{position:relative;margin:10px 0 12px}
+.pw-wrap input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 76px 13px 14px;font:inherit;font-size:17px;color:var(--ink);background:#fff;margin:0}
+.pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:1px solid #C8D9D8;background:#F3F8F7;color:var(--ink);border-radius:8px;padding:6px 10px;font:600 13px Sarabun,sans-serif;cursor:pointer}
+.pw-toggle:hover{background:#E2EFEF}
+input[type=password],input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit}
 textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical}
-.prog{position:sticky;top:0;z-index:5;height:6px;background:var(--line);margin:0 -16px}.prog i{display:block;height:100%;width:0;background:var(--brand);transition:width .25s}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px}
-.send{display:block;max-width:688px;margin:0 auto;width:100%;border:0;border-radius:14px;background:var(--teal);color:#fff;padding:15px;font:700 17px Prompt,sans-serif;cursor:pointer}
-.send:disabled{background:#B7C0CC;cursor:not-allowed}
-.top{display:flex;justify-content:space-between;align-items:center}
-.back{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;background:#fff;border:1.5px solid #B7DCD5;border-radius:999px;padding:7px 14px}.lang{display:flex;gap:6px}.lang button{padding:5px 12px}
-.note{background:#FFF4D6;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px}
-.thanks{text-align:center;padding:60px 0}.thanks .big{font-size:26px}
+.prog-wrap{position:sticky;top:0;z-index:6;background:rgba(233,241,241,.94);backdrop-filter:blur(6px);margin:0 -16px 12px;padding:8px 16px 10px;border-bottom:1px solid #C9DCDC}
+.prog{height:8px;background:#D3E2E1;border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand);border-radius:999px;transition:width .25s}
+.prog-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink);margin-top:6px;font-weight:600}
+.prog-leg{font-weight:400;color:var(--mut);font-size:12.5px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 16px 12px;box-shadow:0 -4px 16px rgba(14,34,51,.06)}
+.bar-inner{max-width:688px;margin:0 auto}
+.sb-hint{text-align:center;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6px}
+.sb-hint.ready{color:var(--teal)}
+.send{display:block;width:100%;border:0;border-radius:14px;background:var(--teal);color:#fff;padding:14px 16px;font:700 17px Prompt,sans-serif;cursor:pointer;transition:background .2s}
+.send.incomplete{background:#4C616B;color:#fff}
+.send:disabled{background:#7E8F98;color:#fff;cursor:not-allowed}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.top-r{display:flex;align-items:center;gap:8px}
+.back{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;background:#fff;border:1.5px solid #B7DCD5;border-radius:999px;padding:7px 14px}
+.reset-draft{border:1px solid #D3DEDE;background:#fff;color:var(--mut);border-radius:999px;padding:6px 12px;font:600 13px Sarabun,sans-serif;cursor:pointer}
+.lang{display:flex;gap:6px}.lang button{padding:5px 12px}
+.note{background:#FFF4D6;border:1px solid #F2D58B;border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink);margin:0 0 12px}
+.thanks{background:#fff;border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:18px;text-align:center;padding:36px 22px;margin:24px 0}
+.thanks-ic{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:#E2F5F1;color:var(--teal);display:grid;place-items:center;font-size:28px;font-weight:700}
+.thanks .big{font-size:24px;margin-bottom:8px}
+.thanks-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn-cta{display:inline-block;text-decoration:none;border-radius:12px;padding:12px 20px;font:700 15px Prompt,sans-serif;background:var(--teal);color:#fff}
+.btn-cta.sec{background:#fff;color:var(--ink);border:1.5px solid var(--teal)}
 /* summary */
 .kpis{display:flex;gap:12px;align-items:center;margin:0 0 14px}
 .ring{--p:0;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--teal) calc(var(--p)*1%),#DDE3EA 0);display:grid;place-items:center;flex:none}
 .ring b{width:84px;height:84px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 28px Prompt,sans-serif}
 .kpis small{color:var(--mut);display:block}
-.row{display:grid;grid-template-columns:1fr 46px;gap:2px 10px;margin:0 0 12px;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 56px;gap:4px 10px;margin:0 0 12px;font-size:15px}
 .row .t{grid-column:1/-1}.trk{height:10px;background:#E6EAF0;border-radius:6px;align-self:center;overflow:hidden}.trk i{display:block;height:100%;border-radius:6px}
-.row b{text-align:right;font-family:Prompt}.row.low .t:after{content:" ควรปรับปรุง";color:#D64545;font-weight:600;font-size:13px}
+.row b{text-align:right;font-family:Prompt;font-size:14px}.row.low .t:after{content:" ควรปรับปรุง";color:#D64545;font-weight:600;font-size:13px}
 .tabs{margin:0 0 14px}.q{border-left:4px solid var(--brand);background:#fff;padding:8px 12px;margin:0 0 8px;border-radius:0 10px 10px 0}
-@media (max-width:480px){.hero{padding:16px;gap:12px}.lg{width:60px;height:60px}.hero h1{font-size:24px}.hs{font-size:15px}}
-@media print{.report-sheet{border:0;padding:0;margin:0;max-width:none}.topic-picker{display:none}.report-section{break-inside:avoid}body::before{display:none}.tabs,.bar,.back,.prog,.noprint,.admin-nav,.admin-actions,.report-controls,.contact-value,[data-contact-id]{display:none!important}body{background:#fff}.card{break-inside:avoid}#app{max-width:none;padding:0}.admin-table{font-size:11px}}
-#app:has(.admin){max-width:1160px}.contact-value[hidden]{display:none!important}.contact-value{display:block;white-space:pre-wrap;max-width:220px;overflow-wrap:anywhere;font-size:12px}.contact-button{display:none!important}.admin{max-width:1160px!important;padding-bottom:34px!important}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,var(--ink),#0A4B4A);color:#fff;border-radius:16px;padding:18px 20px;margin:6px 0 14px}.admin-head h1{font-size:23px;color:#fff;margin:0}.admin-head p{font-size:13px;opacity:.8;margin:3px 0 0}.admin-nav,.admin-actions,.admin-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.admin-nav{margin:0 0 14px}.admin-nav button,.admin-actions button,.admin-filters button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;font:600 13px Sarabun,sans-serif;color:var(--ink);cursor:pointer}.admin-nav button.on,.admin-actions button.primary,.admin-filters button.primary{background:var(--teal);border-color:var(--teal);color:white}.admin-filters{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}.admin-filters label{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center}.admin-filters input,.admin-filters select,.status-select{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px;font:13px Sarabun,sans-serif}.admin-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.admin-kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.admin-kpi small{display:block;color:var(--mut)}.admin-kpi b{font:600 25px Prompt,sans-serif}.admin-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}.score-tiles{display:flex;gap:20px;flex-wrap:wrap}.score-tile{min-width:180px;text-align:center;padding:12px}.score-ring{width:142px;height:142px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px}.score-ring-inner{width:112px;height:112px;border-radius:50%;background:#fff;display:flex;align-items:baseline;justify-content:center;gap:3px;padding-top:32px;box-sizing:border-box}.score-ring-inner b{font:700 34px Prompt,sans-serif}.score-ring-inner small{color:var(--mut)}.score-tile h3{margin:0}.score-tile p,.report-meta{color:var(--mut)}.status-bar-row{display:grid;grid-template-columns:145px 1fr 40px;gap:12px;align-items:center;margin:12px 0}.page-heading{margin:20px 0 0}.report-sheet{background:white;border:1px solid var(--line);border-radius:14px;padding:28px;max-width:1000px;margin:18px auto}.report-title{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:18px}.report-title small{letter-spacing:.12em;color:var(--mut)}.report-title h1{font-size:28px;margin:8px 0}.report-title p{color:var(--mut);margin:0}.topic-picker{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-weight:600}.topic-picker select{max-width:520px}.report-content h2{margin:18px 0 8px}.report-section{border-top:1px solid var(--line);padding-top:16px;margin-top:24px}.report-section>h2{background:#eef5f4;padding:12px;border-radius:8px}.admin .card{margin-bottom:12px}.admin .panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.admin .panel-title h3{margin:0}.admin-table-wrap{overflow:auto}.admin-table{border-collapse:collapse;width:100%;font-size:13px}.admin-table th,.admin-table td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}.admin-table th{color:var(--mut);font-weight:600;white-space:nowrap}.status-select{min-width:145px}.admin-comment{border-top:1px solid var(--line);padding:10px 0}.admin-comment small{display:block;color:var(--mut);margin-top:3px}.admin-empty{padding:22px;text-align:center;color:var(--mut)}.admin-note{font-size:12px;color:var(--mut);margin:8px 0}@media(max-width:720px){.admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-grid{grid-template-columns:1fr}.admin-head{align-items:flex-start}.admin-filters label{width:100%;justify-content:space-between}.admin-filters input,.admin-filters select{min-width:155px}.admin-table{min-width:760px}}
+@media (max-width:480px){.hero{padding:16px;gap:12px}.lg{width:60px;height:60px}.hero h1{font-size:24px}.hs{font-size:15px}.prog-meta{font-size:12px}}
+@media print{.report-sheet{border:0;padding:0;margin:0;max-width:none}.topic-picker{display:none}.report-section{break-inside:avoid}body::before{display:none}.tabs,.bar,.back,.prog-wrap,.noprint,.admin-nav,.admin-actions,.report-controls,.contact-value,[data-contact-id]{display:none!important}body{background:#fff}.card{break-inside:avoid}#app{max-width:none;padding:0}.admin-table{font-size:11px}}
+#app:has(.admin){max-width:1160px}.contact-value[hidden]{display:none!important}.contact-value{display:block;white-space:pre-wrap;max-width:220px;overflow-wrap:anywhere;font-size:12px}.contact-button{display:none!important}.admin{max-width:1160px!important;padding-bottom:34px!important}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,var(--ink),#0A4B4A);color:#fff;border-radius:16px;padding:18px 20px;margin:6px 0 14px}.admin-head h1{font-size:23px;color:#fff;margin:0}.admin-head p{font-size:13px;opacity:.85;margin:3px 0 0}.admin-nav,.admin-actions,.admin-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.admin-nav{margin:0 0 14px}.admin-nav button,.admin-actions button,.admin-filters button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;font:600 13px Sarabun,sans-serif;color:var(--ink);cursor:pointer}.admin-nav button.on,.admin-actions button.primary,.admin-filters button.primary{background:var(--teal);border-color:var(--teal);color:white}.admin-filters{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}.admin-filters label{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center}.admin-filters input,.admin-filters select,.status-select{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px;font:13px Sarabun,sans-serif}.admin-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.admin-kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.admin-kpi small{display:block;color:var(--mut)}.admin-kpi b{font:600 25px Prompt,sans-serif}.admin-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}.score-tiles{display:flex;gap:20px;flex-wrap:wrap}.score-tile{min-width:180px;text-align:center;padding:12px}.score-ring{width:142px;height:142px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px}.score-ring-inner{width:112px;height:112px;border-radius:50%;background:#fff;display:flex;align-items:baseline;justify-content:center;gap:3px;padding-top:32px;box-sizing:border-box}.score-ring-inner b{font:700 34px Prompt,sans-serif}.score-ring-inner small{color:var(--mut)}.score-tile h3{margin:0}.score-tile p,.report-meta{color:var(--mut)}.status-bar-row{display:grid;grid-template-columns:145px 1fr 40px;gap:12px;align-items:center;margin:12px 0}.page-heading{margin:20px 0 0}.report-sheet{background:white;border:1px solid var(--line);border-radius:14px;padding:28px;max-width:1000px;margin:18px auto}.report-title{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:18px}.report-title small{letter-spacing:.12em;color:var(--mut)}.report-title h1{font-size:28px;margin:8px 0}.report-title p{color:var(--mut);margin:0}.topic-picker{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-weight:600;flex-wrap:wrap}.topic-picker select{max-width:520px}.report-content h2{margin:18px 0 10px}.report-content h3{margin:16px 0 8px;color:var(--ink)}.report-section{border-top:1px solid var(--line);padding-top:16px;margin-top:24px}.report-section>h2{background:#eef5f4;color:var(--ink);padding:12px;border-radius:8px}.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}.info-box{background:#F8FBFB;border:1px solid var(--line);border-radius:10px;padding:12px}.info-box h4{margin:0 0 8px;font-size:14px;color:var(--ink)}.admin .card{margin-bottom:12px}.admin .panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.admin .panel-title h3{margin:0}.admin-table-wrap{overflow:auto}.admin-table{border-collapse:collapse;width:100%;font-size:13px}.admin-table th,.admin-table td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}.admin-table th{color:var(--mut);font-weight:600;white-space:nowrap}.status-select{min-width:145px}.admin-comment{border-top:1px solid var(--line);padding:10px 0}.admin-comment small{display:block;color:var(--mut);margin-top:3px}.admin-empty{padding:16px;text-align:center;color:var(--mut)}.admin-note{font-size:12px;color:var(--mut);margin:8px 0;display:block}@media(max-width:720px){.admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-grid{grid-template-columns:1fr}.admin-head{align-items:flex-start}.admin-filters label{width:100%;justify-content:space-between}.admin-filters input,.admin-filters select{min-width:155px}.admin-table{min-width:760px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="tread"></div><main id="app"></main>
 <script>
-/* ===== ตั้งค่า: วาง URL ของ Google Apps Script (Web app) ตรงนี้ ===== */
+/* ===== ตั้งค่า: URL ของ Supabase Edge Function (feedback-api) ===== */
 const API='https://kbxqxidiralszstaudds.supabase.co/functions/v1/feedback-api';
 const PUBLIC_KEY='sb_publishable_thuvAH29p7y5Qd4RjR6OVg_-oe70ZOF';
-const OPEN={f1:true,f2:true,f3:true}; // true = เปิดรับ, false = ปิดรับ (ซ่อนหัวข้อนั้นจากหน้าแรก)
+const OPEN={f1:true,f2:true,f3:true}; // ค่าเริ่มต้น (ระบบจะซิงก์จาก OPEN_FORMS ของ Edge Function อัตโนมัติหากรองรับ)
 /* ================================================================== */
 const S=(th,en)=>({th,en:en||th});
-const SC=[S('ต้องปรับปรุงมาก','Poor'),S('ดีมาก','Excellent')];
-const L={send:S('ส่งแบบประเมิน','Submit'),req:S('กรุณาตอบข้อที่มี * และให้คะแนนครบทุกข้อ','Please answer all rated items'),
- leg:S('1 = ต้องปรับปรุงมาก, 5 = ดีมาก','1 = Poor, 5 = Excellent'),thx:S('ขอบคุณสำหรับความคิดเห็น','Thank you for your feedback'),
- thx2:S('ผลจะถูกสรุปเป็นภาพรวมเพื่อนำไปพัฒนาต่อไป','Results are summarized and used to improve our service.'),
- demo:S('โหมดทดลอง: ยังไม่ได้เชื่อมต่อ Google Sheets คำตอบจึงไม่ถูกบันทึก','Demo mode: not connected to Google Sheets, nothing was saved.')};
+const L={
+  send:S('ส่งแบบประเมิน','Submit'),
+  sending:S('กำลังส่งข้อมูล…','Submitting…'),
+  req:S('กรุณาตอบข้อที่มี * และให้คะแนนครบทุกข้อ','Please answer all rated items'),
+  leg:S('1 = ต้องปรับปรุงมาก, 5 = ดีมาก','1 = Poor, 5 = Excellent'),
+  thx:S('ขอบคุณสำหรับความคิดเห็น','Thank you for your feedback'),
+  thx2:S('ผลจะถูกสรุปเป็นภาพรวมเพื่อนำไปพัฒนาต่อไป','Results are summarized and used to improve our service.'),
+  demo:S('โหมดทดลอง: ยังไม่ได้เชื่อมต่อระบบบันทึกข้อมูล คำตอบจึงไม่ถูกบันทึก','Demo mode: backend not connected, nothing was saved.')
+};
 const F={
 f1:{bi:1,title:S('ประเมินการให้บริการของ รปภ. ประจำปี 2569','Security Guard Service Evaluation 2026'),
  sub:S('บริษัท รักษาความปลอดภัย ไอเอฟเอส จำกัด · ใช้เวลาประมาณ 2 นาที ไม่ต้องระบุชื่อ','IFS Security Co., Ltd. · About 2 minutes · Anonymous'),
@@ -101,60 +150,474 @@ f3:{bi:1,title:S('ข้อเสนอแนะและร้องเรี�
  groups:[],
  com:[['cdetail',S('เล่ารายละเอียด','Tell us more'),'both',1],['cwhere',S('สถานที่ วัน-เวลา (ถ้ามี)','Place, date and time (if any)'),'both'],['xcontact',S('ช่องทางติดต่อกลับ (ไม่บังคับ — ใส่เฉพาะถ้าต้องการให้ติดต่อกลับ)','Contact for follow-up (optional)'),'none']]}};
 
-const app=document.getElementById('app');let GP='',KP='',lang=localStorage.lang||'th',cur='f1',A={},need=[];
+const app=document.getElementById('app');
+let GP='',KP='',lang=localStorage.lang||'th',cur='',A={},need=[],isSending=false;
 const lg=()=>F[cur]&&!F[cur].bi?'th':lang,t=o=>o[lg()]||o.th;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const langBtn=()=>`<div class=lang>${['th','en'].map(l=>`<button data-l=${l} class="${lang==l?'on':''}">${l.toUpperCase()}</button>`).join('')}</div>`;
+const langBtn=()=>`<div class=lang>${['th','en'].map(l=>`<button type=button data-l=${l} class="${lang==l?'on':''}" aria-pressed="${lang==l}">${l.toUpperCase()}</button>`).join('')}</div>`;
+const draftKey=id=>'sfh_draft_'+id;
+function saveDraft(){if(!cur)return;try{Object.keys(A).length?sessionStorage.setItem(draftKey(cur),JSON.stringify(A)):sessionStorage.removeItem(draftKey(cur))}catch{}}
+function loadDraft(id){try{const raw=sessionStorage.getItem(draftKey(id));const parsed=raw?JSON.parse(raw):{};return parsed&&typeof parsed==='object'&&!Array.isArray(parsed)?parsed:{}}catch{return{}}}
+function clearDraft(id){try{sessionStorage.removeItem(draftKey(id))}catch{}}
 
-function home(){const c=(id,cls,ic,th,sub,go)=>OPEN[id]?`<a class="entry ${cls}" href="#/${id}"><i class=ic>${ic}</i><div><b>${th}</b><span>${sub}</span><em class=go>${go}</em></div></a>`:'';
-app.innerHTML=`<div class=hero><div class=lg role=img aria-label="IFS"></div><div><h1>Security Feedback Hub</h1><p class=hs>แบบประเมิน รปภ. ประจำปี 2569 · Security Evaluation 2026</p><p class=hs2>Continental Tyres · บริษัท รักษาความปลอดภัย ไอเอฟเอส จำกัด</p></div></div>
-${OPEN.f1||OPEN.f2||OPEN.f3?'<p class=hint>👇 แตะการ์ดด้านล่างเพื่อเริ่ม · Tap a card below to start</p>':'<p class=note>ขณะนี้ปิดรับการประเมินแล้ว ขอบคุณทุกท่าน · The evaluation is now closed. Thank you.</p>'}
-${c('f1','','⭐','ประเมินการให้บริการของ รปภ. · Rate our Security Guards','สำหรับพนักงาน แม่บ้าน คนขับรถ ผู้รับเหมา · For employees, housekeeping, drivers and contractors (TH/EN)','เริ่มประเมิน · Start')}
-${c('f2','alt','🔒','เสียงจาก รปภ.','สำหรับเจ้าหน้าที่ รปภ. ประเมินหัวหน้าและบริษัท · ต้องใช้รหัสผ่าน · ไม่ระบุตัวตน','ใส่รหัสเพื่อเข้า')}
-${c('f3','alt2','💬','ข้อเสนอแนะและร้องเรียน · Suggestions & Complaints','ทุกคนส่งได้ ไม่จำเป็นต้องระบุชื่อ · Open to everyone, name optional','ส่งเรื่อง · Send')}
-<a class=link href="#/summary">ดูสรุปผล (เฉพาะผู้ได้รับสิทธิ์)</a>`}
+async function syncOpenForms(){
+  if(!API)return;
+  try{
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY},body:JSON.stringify({action:'get_open_forms'})});
+    if(!res.ok)return;
+    const r=await res.json();
+    if(r&&r.open&&typeof r.open==='object'){
+      let changed=false;
+      for(const k of ['f1','f2','f3']){
+        if(typeof r.open[k]==='boolean'&&OPEN[k]!==r.open[k]){OPEN[k]=r.open[k];changed=true}
+      }
+      if(changed){
+        const hash=location.hash.slice(2);
+        if(!hash)home();
+        else if(F[hash]&&!OPEN[hash])route();
+      }
+    }
+  }catch{}
+}
 
-function gate(){cur='f2';app.innerHTML='<div class=top><a class=back href="#/">← หน้าแรก · Home</a></div><div class=fh><div class=lg></div><div><h1>เสียงจาก รปภ.</h1><p>แบบประเมินนี้สำหรับเจ้าหน้าที่ รปภ. กรอกรหัสผ่านเพื่อเข้าใช้งาน</p></div></div><section class=card><label for=guard-pass><b>รหัสผ่าน</b></label><input id=guard-pass type=password autocomplete=current-password enterkeyhint=go aria-label="รหัสผ่านสำหรับแบบประเมิน รปภ." style="width:100%;box-sizing:border-box;font-size:18px;padding:14px;margin:12px 0"><p class=note id=guard-error role=alert hidden></p><button class=send id=guard-btn>เข้าสู่แบบประเมิน</button></section>';setTimeout(()=>document.getElementById('guard-pass')?.focus(),0)}
-async function checkGuard(){const input=document.getElementById('guard-pass'),error=document.getElementById('guard-error'),button=document.getElementById('guard-btn');if(!input)return;const pass=input.value.trim();if(!pass){error.textContent='กรุณากรอกรหัสผ่าน';error.hidden=false;input.focus();return}button.disabled=true;button.textContent='กำลังตรวจสอบ…';try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY},body:JSON.stringify({action:'check_guard',pass})});const result=await res.json();if(!res.ok||!result.ok){error.textContent=result.error==='server_not_configured'?'ระบบตรวจสอบรหัสยังไม่ได้ตั้งค่า กรุณาติดต่อผู้ดูแล':'รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง';error.hidden=false;input.select();button.disabled=false;button.textContent='เข้าสู่แบบประเมิน';return}GP=pass;A={};form('f2')}catch(e){error.textContent='เชื่อมต่อระบบไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่';error.hidden=false;button.disabled=false;button.textContent='เข้าสู่แบบประเมิน'}}function form(id){cur=id;const f=F[id];need=[...f.info.filter(i=>i.req).map(i=>i.k),...f.groups.flatMap(g=>g.items.map(i=>i[0])),...f.com.filter(c=>c[3]).map(c=>c[0])];
-app.innerHTML=`<div class=top><a class=back href="#/">← หน้าแรก · Home</a>${f.bi?langBtn():''}</div><div class=fh><div class=lg></div><div><h1>${t(f.title)}</h1><p>${t(f.sub)}</p></div></div><div class=prog><i id=pg></i></div>
-${f.info.map(i=>`<section class="card info"><h3>${t(i.q)}${i.req?' *':''}</h3><div class=chips>${i.o.map(o=>`<button data-k=${i.k} data-v="${o.th}">${t(o)}</button>`).join('')}</div></section>`).join('')}
-${f.groups.map(g=>`<h2>${t(g.t)}</h2><p class=legend>${t(L.leg)}</p>`+g.items.map(([k,q],ix)=>`<section class=card><p><i class=n>${ix+1}</i>${t(q)}</p><div class=rate role=radiogroup>${[1,2,3,4,5].map(n=>`<button data-k=${k} data-v=${n} class=s${n}>${n}</button>`).join('')}${f.bi?`<button data-k=${k} data-v=0 class=na>N/A</button>`:''}</div></section>`).join('')).join('')}
-<h2>${f.comH?t(f.comH):(f.bi&&lang=='en'?'Comments (optional)':'ข้อเสนอแนะ (ไม่บังคับ)')}</h2>
-${f.com.map(([k,q,a,r])=>`<section class="card cm"><h3>${t(q)}${r?' *':''}</h3><textarea data-c=${k} maxlength=800></textarea></section>`).join('')}
-<div class=bar><button class=send id=sb disabled>${t(L.send)}</button></div>`;
-for(const k in A){const b=app.querySelector(`[data-k=${k}][data-v="${A[k]}"]`);b&&b.classList.add('on')}
-app.querySelectorAll('[data-c]').forEach(x=>{x.value=A[x.dataset.c]||''});prog()}
+function home(){
+  cur='';
+  const c=(id,cls,ic,th,sub,go)=>OPEN[id]?`<a class="entry ${cls}" href="#/${id}"><i class=ic>${ic}</i><div><b>${th}</b><span>${sub}</span><em class=go>${go}</em></div></a>`:'';
+  app.innerHTML=`<div class=hero><div class=lg role=img aria-label="IFS"></div><div><h1>Security Feedback Hub</h1><p class=hs>แบบประเมิน รปภ. ประจำปี 2569 · Security Evaluation 2026</p><p class=hs2>Continental Tyres · บริษัท รักษาความปลอดภัย ไอเอฟเอส จำกัด</p></div></div>
+  ${OPEN.f1||OPEN.f2||OPEN.f3?'<p class=hint>👇 แตะการ์ดด้านล่างเพื่อเริ่ม · Tap a card below to start</p>':'<p class=note>ขณะนี้ปิดรับการประเมินแล้ว ขอบคุณทุกท่าน · The evaluation is now closed. Thank you.</p>'}
+  ${c('f1','','⭐','ประเมินการให้บริการของ รปภ. · Rate our Security Guards','สำหรับพนักงาน แม่บ้าน คนขับรถ ผู้รับเหมา · For employees, housekeeping, drivers and contractors (TH/EN)','เริ่มประเมิน · Start')}
+  ${c('f2','alt','🔒','เสียงจาก รปภ. · Guard Voice (Internal)','สำหรับเจ้าหน้าที่ รปภ. ประเมินหัวหน้าและบริษัท · ต้องใช้รหัสผ่าน · ไม่ระบุตัวตน (Passcode required)','ใส่รหัสเพื่อเข้า')}
+  ${c('f3','alt2','💬','ข้อเสนอแนะและร้องเรียน · Suggestions & Complaints','ทุกคนส่งได้ ไม่จำเป็นต้องระบุชื่อ · Open to everyone, name optional','ส่งเรื่อง · Send')}
+  <a class=link href="#/summary">ดูสรุปผลสำหรับผู้ดูแล · Admin Summary</a>`;
+}
 
-function prog(){const n=need.filter(k=>k in A).length,p=document.getElementById('pg'),b=document.getElementById('sb');if(p)p.style.width=n/need.length*100+'%';if(b)b.disabled=n<need.length}
+function gate(){
+  cur='f2';
+  app.innerHTML=`<div class=top><a class=back href="#/">← หน้าแรก · Home</a></div>
+  <div class=fh><div class=lg role=img aria-label="IFS"></div><div><h1>เสียงจาก รปภ.</h1><p>แบบประเมินนี้สำหรับเจ้าหน้าที่ รปภ. กรอกรหัสผ่านเพื่อเข้าใช้งาน (ไม่ระบุตัวตน)</p></div></div>
+  <section class=card>
+    <label for=guard-pass><b>รหัสผ่านสำหรับเจ้าหน้าที่ รปภ.</b></label>
+    <div class=pw-wrap>
+      <input id=guard-pass type=password autocomplete=current-password enterkeyhint=go placeholder="กรอกรหัสผ่าน" aria-label="รหัสผ่านสำหรับแบบประเมิน รปภ.">
+      <button type=button class=pw-toggle data-toggle-pw=guard-pass aria-pressed=false>แสดง</button>
+    </div>
+    <p class=note id=guard-error role=alert hidden></p>
+    <button type=button class=send id=guard-btn>เข้าสู่แบบประเมิน</button>
+  </section>`;
+  setTimeout(()=>document.getElementById('guard-pass')?.focus(),0);
+}
 
-async function send(){const f=F[cur],a={...A};app.querySelectorAll('[data-c]').forEach(x=>{if(x.value.trim())a[x.dataset.c]=x.value.trim()});
-let demo=!API;if(API){try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY},body:JSON.stringify({action:'submit',form:cur,a,pass:GP})});const r=await res.json();if(!res.ok||!r.ok){alert(r.error==='closed'?'ปิดรับแบบประเมินนี้แล้ว / This form is closed':'ส่งไม่สำเร็จ กรุณาลองใหม่ / Could not send, please retry');return}}catch(e){alert('ส่งไม่สำเร็จ กรุณาลองใหม่ / Could not send, please retry');return}}
-A={};app.innerHTML=`<div class=thanks><div class=big>${t(L.thx)}</div><p class=sub>${t(L.thx2)}</p>${demo?`<p class=note>${t(L.demo)}</p>`:''}<a class=link href="#/">← หน้าแรก / Home</a></div>`}
+async function checkGuard(){
+  const input=document.getElementById('guard-pass'),error=document.getElementById('guard-error'),button=document.getElementById('guard-btn');
+  if(!input)return;
+  const pass=input.value.trim();
+  if(!pass){error.textContent='กรุณากรอกรหัสผ่าน';error.hidden=false;input.focus();return}
+  button.disabled=true;button.textContent='กำลังตรวจสอบ…';
+  try{
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY},body:JSON.stringify({action:'check_guard',pass})});
+    const result=await res.json();
+    if(!res.ok||!result.ok){
+      error.textContent=result.error==='server_not_configured'?'ระบบตรวจสอบรหัสยังไม่ได้ตั้งค่า กรุณาติดต่อผู้ดูแล':'รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง';
+      error.hidden=false;input.select();button.disabled=false;button.textContent='เข้าสู่แบบประเมิน';return;
+    }
+    GP=pass;A=loadDraft('f2');form('f2');
+  }catch{
+    error.textContent='เชื่อมต่อระบบไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่';
+    error.hidden=false;button.disabled=false;button.textContent='เข้าสู่แบบประเมิน';
+  }
+}
 
-app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.l){lang=b.dataset.l;localStorage.lang=lang;form(cur)}
-else if(b.dataset.k){A[b.dataset.k]=b.dataset.v;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));prog()}
-else if(b.id=='sb')send();else if(b.dataset.v2){V=b.dataset.v2;drawSum()}else if(b.id=='pr'||b.id=='print-report')print();else if(b.id=='gb')chk();else if(b.id=='guard-btn')checkGuard();else if(b.id=='logout-admin'){KP='';GP='';adminView='dashboard';reportTopic='all';location.hash='#/'}
-else if(b.dataset.adminView){adminView=b.dataset.adminView;drawSum()}
-else if(b.id=='refresh-admin')summary()
-else if(b.id=='apply-filters'){adminFilters={form:'all',from:document.getElementById('filter-from').value,to:document.getElementById('filter-to').value,status:document.getElementById('filter-status').value};summary()}
-else if(b.id=='export-csv')exportAdminCsv();else if(b.dataset.contactId)openContact(b)});
+function form(id){
+  cur=id;isSending=false;
+  const f=F[id];
+  need=[...f.info.filter(i=>i.req).map(i=>i.k),...f.groups.flatMap(g=>g.items.map(i=>i[0])),...f.com.filter(c=>c[3]).map(c=>c[0])];
+  const hasRates=f.groups.length>0;
+  const hasDraft=Object.keys(A).length>0;
+  app.innerHTML=`<div class=top><a class=back href="#/">← หน้าแรก · Home</a><div class=top-r>${hasDraft?`<button type=button class=reset-draft id=reset-draft>${lg()==='en'?'Clear draft':'ล้างที่กรอกไว้'}</button>`:''}${f.bi?langBtn():''}</div></div>
+  <div class=fh><div class=lg role=img aria-label="IFS"></div><div><h1>${t(f.title)}</h1><p>${t(f.sub)}</p></div></div>
+  <div class=prog-wrap>
+    <div class=prog role=progressbar aria-valuemin=0 aria-valuemax=${need.length} aria-valuenow=0 aria-label="ความคืบหน้าแบบประเมิน"><i id=pg></i></div>
+    <div class=prog-meta><span id=pg-text>0 / ${need.length}</span>${hasRates?`<span class=prog-leg>${t(L.leg)}</span>`:''}</div>
+  </div>
+  ${f.info.map(i=>`<section class="card info" data-field="${i.k}"><h3>${t(i.q)}${i.req?' *':''}</h3><div class=chips role=group aria-label="${esc(t(i.q))}">${i.o.map(o=>`<button type=button data-k=${i.k} data-v="${esc(o.th)}" aria-pressed="false">${t(o)}</button>`).join('')}</div></section>`).join('')}
+  ${f.groups.map(g=>`<h2>${t(g.t)}</h2><p class=legend>${t(L.leg)}</p>`+g.items.map(([k,q],ix)=>`<section class=card data-field="${k}"><p><i class=n>${ix+1}</i>${t(q)}</p><div class=rate role=radiogroup aria-label="${esc(t(q))}">${[1,2,3,4,5].map(n=>`<button type=button role=radio aria-checked="false" data-k=${k} data-v=${n} class=s${n}>${n}</button>`).join('')}${f.bi?`<button type=button role=radio aria-checked="false" data-k=${k} data-v=0 class=na>N/A</button>`:''}</div></section>`).join('')).join('')}
+  <h2>${f.comH?t(f.comH):(f.bi&&lang=='en'?'Comments (optional)':'ข้อเสนอแนะ (ไม่บังคับ)')}</h2>
+  ${f.com.map(([k,q,a,r])=>`<section class="card cm" data-field="${k}"><h3>${t(q)}${r?' *':''}</h3><textarea data-c=${k} maxlength=${k.startsWith('x')?300:800}></textarea></section>`).join('')}
+  <div class=bar><div class=bar-inner><p class=sb-hint id=sb-hint></p><button type=button class=send id=sb>${t(L.send)}</button></div></div>`;
+
+  for(const k in A){
+    const b=app.querySelector(`[data-k="${CSS.escape(k)}"][data-v="${CSS.escape(String(A[k]))}"]`);
+    if(b){b.classList.add('on');b.setAttribute('aria-pressed','true');if(b.getAttribute('role')==='radio')b.setAttribute('aria-checked','true')}
+  }
+  app.querySelectorAll('[data-c]').forEach(x=>{x.value=A[x.dataset.c]||''});
+  prog();
+}
+
+function prog(){
+  const n=need.filter(k=>k in A).length,total=need.length;
+  const p=document.getElementById('pg'),bar=p?.parentElement,pt=document.getElementById('pg-text'),b=document.getElementById('sb'),hint=document.getElementById('sb-hint');
+  const pct=total?Math.round(n/total*100):100;
+  if(p)p.style.width=pct+'%';
+  if(bar)bar.setAttribute('aria-valuenow',String(n));
+  if(pt)pt.textContent=lg()==='en'?`Answered ${n} / ${total} required (${pct}%)`:`ตอบแล้ว ${n} / ${total} ข้อที่จำเป็น (${pct}%)`;
+  const missing=total-n;
+  if(b&&!isSending){
+    b.classList.toggle('incomplete',missing>0);
+    b.textContent=missing>0?(lg()==='en'?`Go to next missing item (${missing} left)`:`ยังขาดอีก ${missing} ข้อ · แตะเพื่อไปข้อที่ยังไม่ได้ตอบ`):t(L.send);
+  }
+  if(hint){
+    hint.classList.toggle('ready',missing===0);
+    hint.textContent=missing===0?(lg()==='en'?'All required items completed — ready to submit':'ตอบครบทุกข้อที่จำเป็นแล้ว กดส่งได้เลย'):(lg()==='en'?`${missing} required item(s) remaining`:`กรุณาตอบข้อที่มี * หรือให้คะแนนให้ครบ (เหลืออีก ${missing} ข้อ)`);
+  }
+}
+
+function scrollToFirstMissing(){
+  const firstKey=need.find(k=>!(k in A));
+  if(!firstKey)return false;
+  const card=app.querySelector(`[data-field="${CSS.escape(firstKey)}"]`);
+  if(card){
+    card.scrollIntoView({behavior:'smooth',block:'center'});
+    card.classList.remove('missing-focus');
+    void card.offsetWidth;
+    card.classList.add('missing-focus');
+    const target=card.querySelector('button,textarea');
+    if(target)setTimeout(()=>target.focus({preventScroll:true}),250);
+  }
+  return true;
+}
+
+async function send(){
+  if(isSending)return;
+  if(scrollToFirstMissing())return;
+  const btn=document.getElementById('sb');
+  const prevForm=cur;
+  const a={...A};
+  app.querySelectorAll('[data-c]').forEach(x=>{if(x.value.trim())a[x.dataset.c]=x.value.trim()});
+  isSending=true;
+  if(btn){btn.disabled=true;btn.textContent=t(L.sending)}
+  const demo=!API;
+  if(API){
+    try{
+      const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY},body:JSON.stringify({action:'submit',form:cur,a,pass:GP})});
+      const r=await res.json();
+      if(!res.ok||!r.ok){
+        isSending=false;if(btn){btn.disabled=false;prog()}
+        alert(r.error==='closed'?'ปิดรับแบบประเมินนี้แล้ว / This form is closed':'ส่งไม่สำเร็จ กรุณาลองใหม่ / Could not send, please retry');
+        return;
+      }
+    }catch{
+      isSending=false;if(btn){btn.disabled=false;prog()}
+      alert('ส่งไม่สำเร็จ กรุณาลองใหม่ / Could not send, please retry');
+      return;
+    }
+  }
+  isSending=false;
+  clearDraft(prevForm);
+  A={};
+  app.innerHTML=`<div class=thanks>
+    <div class=thanks-ic>✓</div>
+    <div class=big>${t(L.thx)}</div>
+    <p class=sub>${t(L.thx2)}</p>
+    ${demo?`<p class=note>${t(L.demo)}</p>`:''}
+    <div class=thanks-actions>
+      <a class=btn-cta href="#/">← ${lg()==='en'?'Back to Home':'กลับหน้าแรก'}</a>
+      ${prevForm==='f1'&&OPEN.f3?`<a class="btn-cta sec" href="#/f3">${lg()==='en'?'Send Suggestion / Complaint':'ส่งข้อเสนอแนะเพิ่มเติม'}</a>`:''}
+    </div>
+  </div>`;
+}
+
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.togglePw){
+    const inp=document.getElementById(b.dataset.togglePw);
+    if(inp){
+      const show=inp.type==='password';
+      inp.type=show?'text':'password';
+      b.textContent=show?'ซ่อน':'แสดง';
+      b.setAttribute('aria-pressed',String(show));
+      inp.focus();
+    }
+    return;
+  }
+  if(b.id==='reset-draft'){
+    if(confirm(lg()==='en'?'Clear your saved draft answers?':'ล้างคำตอบที่กรอกค้างไว้ทั้งหมด?')){
+      A={};clearDraft(cur);form(cur);
+    }
+    return;
+  }
+  if(b.dataset.l){lang=b.dataset.l;localStorage.lang=lang;form(cur)}
+  else if(b.dataset.k){
+    A[b.dataset.k]=b.dataset.v;
+    [...b.parentNode.children].forEach(x=>{
+      const on=x===b;
+      x.classList.toggle('on',on);
+      x.setAttribute('aria-pressed',String(on));
+      if(x.getAttribute('role')==='radio')x.setAttribute('aria-checked',String(on));
+    });
+    saveDraft();
+    prog();
+  }
+  else if(b.id=='sb')send();
+  else if(b.dataset.v2){V=b.dataset.v2;drawSum()}
+  else if(b.id=='pr'||b.id=='print-report')print();
+  else if(b.id=='gb')chk();
+  else if(b.id=='guard-btn')checkGuard();
+  else if(b.id=='logout-admin'){KP='';GP='';adminView='dashboard';reportTopic='all';location.hash='#/'}
+  else if(b.dataset.adminView){adminView=b.dataset.adminView;drawSum()}
+  else if(b.dataset.jumpTopic){reportTopic=b.dataset.jumpTopic;adminView='reports';drawSum();scrollTo(0,0)}
+  else if(b.id=='refresh-admin')summary();
+  else if(b.id=='apply-filters'){adminFilters={form:'all',from:document.getElementById('filter-from').value,to:document.getElementById('filter-to').value,status:document.getElementById('filter-status').value};summary()}
+  else if(b.id=='export-csv')exportAdminCsv();
+  else if(b.dataset.contactId)openContact(b);
+});
 
 app.addEventListener('change',e=>{if(e.target.id==='report-topic'){reportTopic=e.target.value;drawSum()}});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='guard-pass')checkGuard();else if(e.key==='Enter'&&e.target.id==='gp')chk()});
-app.addEventListener('input',e=>{const c=e.target.dataset.c;if(c){const v=e.target.value.trim();v?A[c]=v:delete A[c];prog()}});
-app.addEventListener('change',async e=>{const sel=e.target.closest('[data-status-id]');if(!sel)return;const before=(D.f3.items||[]).find(x=>x.id===sel.dataset.statusId)?.status||'new';sel.disabled=true;try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY},body:JSON.stringify({action:'update_status',key:KP,id:sel.dataset.statusId,status:sel.value})});const r=await res.json();if(!res.ok||!r.ok)throw new Error(r.error||'status_update_failed');await summary()}catch(err){alert('บันทึกสถานะไม่สำเร็จ กรุณาลองใหม่');sel.value=before;sel.disabled=false}});
-async function openContact(button){button.disabled=true;try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY},body:JSON.stringify({action:'get_contact',key:KP,id:button.dataset.contactId})});const r=await res.json();if(!res.ok||r.error)throw new Error(r.error||'contact_lookup_failed');const value=button.parentElement.querySelector('.contact-value');value.textContent=r.contact||'ไม่ได้ระบุช่องทางติดต่อ';value.hidden=false;button.hidden=true}catch(e){alert('เปิดข้อมูลติดต่อกลับไม่สำเร็จ กรุณาลองใหม่');button.disabled=false}}
-let D={f1:{n:0,avg:{},comments:{},info:{}},f2:{n:0,avg:{},comments:{},info:{}},f3:{n:0,avg:{},comments:{},info:{},items:[],status_counts:{new:0,in_progress:0,done:0}},},V='all',adminView='dashboard',reportTopic='all',adminFilters={form:'all',from:'',to:'',status:'all'};
-function gateSum(msg){cur='';app.innerHTML='<div class=top><a class=back href="#/">← หน้าแรก · Home</a></div><h1>สรุปผลการประเมิน</h1><p class=sub>เฉพาะผู้ได้รับสิทธิ์ กรอกรหัสเพื่อดูสรุปผล</p><section class=card><input id=gp type=password autocomplete=off placeholder="รหัสดูสรุปผล" aria-label="รหัสดูสรุปผล"><p class=note id=ge'+(msg?'':' hidden')+'>'+esc(msg||'')+'</p><button class=send id=gb>ดูสรุปผล</button></section>'}
-function chk(){const input=document.getElementById('gp');if(!input)return;const value=input.value.trim();if(!value){const error=document.getElementById('ge');if(error){error.textContent='กรุณากรอกรหัส';error.hidden=false}return}KP=value;summary()}
-async function summary(){if(!KP)return gateSum();app.innerHTML='<p class=sub>กำลังโหลดรายงาน…</p>';try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY},body:JSON.stringify({action:'summary',key:KP,filters:adminFilters})});const r=await res.json();if(!res.ok||r.error){KP='';return gateSum(r.error==='summary_failed'?'โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่':'รหัสไม่ถูกต้อง')}D=r;drawSum()}catch(e){KP='';gateSum('โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่')}}function exportAdminCsv(){const rows=[['ประเภทข้อมูล','หัวข้อรายงาน','วันที่','รายละเอียด','ค่า','สถานะ']];const dimensionLabel={type:'ประเภท',about:'เกี่ยวกับ',urg:'ความเร่งด่วน'};const addScores=(form,group,label)=>{for(const [key,q] of group.items){const value=D[form].avg[key];if(Number.isFinite(value))rows.push(['คะแนนเฉลี่ย',label,'',q.th,value,''])}};const addF3=dim=>{for(const [name,count] of Object.entries(D.f3.info[dim]||{}))rows.push(['จำนวนรายการ',dimensionLabel[dim],'',name,count,'']);for(const item of D.f3.items||[]){const a=item.answers||{};rows.push(['รายการ',dimensionLabel[dim],new Date(item.created_at).toLocaleString('th-TH'),a[dim]||'',a.cdetail||'',item.status||'new'])}};if(reportTopic==='all'||reportTopic==='f1')addScores('f1',F.f1.groups[0],'คุณภาพบริการ รปภ.');const f2Groups=F.f2.groups.map(g=>{const prefix=g.items[0][0].replace(/\d+$/,'');const labels={rsm:'การบริหารหน้างาน',rsp:'การดูแลทีมรักษาความปลอดภัย',rco:'การสนับสนุนจากบริษัทผู้ให้บริการ',rws:'ความร่วมมือจากหน่วยงานปฏิบัติงาน'};return{id:'f2:'+prefix,label:labels[prefix]||g.t.th,group:g,prefix}});if(reportTopic==='all'||reportTopic.startsWith('f2:'))for(const entry of f2Groups){if(reportTopic!=='all'&&entry.id!==reportTopic)continue;addScores('f2',entry.group,entry.label);const key={rsm:'csm',rsp:'csp',rco:'cco',rws:'cws'}[entry.prefix];for(const comment of D.f2.comments?.[key]||[])rows.push(['ความคิดเห็น',entry.label,'',key,comment,''])}if(reportTopic==='all'){for(const dim of ['type','about','urg'])for(const [name,count] of Object.entries(D.f3.info[dim]||{}))rows.push(['จำนวนรายการ',dimensionLabel[dim],'',name,count,'']);for(const item of D.f3.items||[]){const a=item.answers||{};rows.push(['รายการ','ข้อเสนอแนะ',new Date(item.created_at).toLocaleString('th-TH'),[a.about,a.type,a.urg].filter(Boolean).join(' · '),a.cdetail||'',item.status||'new'])}}else if(reportTopic.startsWith('f3:'))addF3(reportTopic.split(':')[1]);const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';const csv='\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='security-feedback-'+reportTopic.replace(':','-')+'.csv';link.click();URL.revokeObjectURL(url)}function drawSum(){cur='';const statusLabel={new:'ใหม่',in_progress:'กำลังดำเนินการ',done:'เสร็จแล้ว'};const items=D.f3.items||[];const statCounts=D.f3.status_counts||{new:0,in_progress:0,done:0};const total=D.f1.n+D.f2.n+D.f3.n;const average=form=>{const vals=Object.values(D[form].avg||{});return vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length):0};const scoreBlock=(form,group)=>{const vals=group.items.map(([k,q])=>[q.th,D[form].avg[k]]).filter(v=>Number.isFinite(v[1]));if(!vals.length)return '<p class=admin-empty>ยังไม่มีคะแนนในช่วงที่เลือก</p>';return '<div class=report-score-list>'+vals.map(([q,v])=>'<div class=row><span class=t>'+esc(q)+'</span><div class=trk><i style="width:'+Math.min(100,v/5*100)+'%;background:var(--teal)"></i></div><b>'+v.toFixed(2)+'</b></div>').join('')+'</div>'};const countRows=map=>Object.entries(map||{}).map(([name,n])=>'<div class=row><span class=t>'+esc(name)+'</span><div class=trk><i style="width:'+Math.min(100,n/Math.max(1,D.f3.n)*100)+'%;background:var(--teal)"></i></div><b>'+n+'</b></div>').join('')||'<p class=admin-empty>ไม่มีข้อมูล</p>';const safeDate=x=>{try{return new Date(x).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}catch{return ''}};const ratingTopics=F.f2.groups.map(g=>{const prefix=g.items[0][0].replace(/\d+$/,'');const labels={rsm:'การบริหารหน้างาน',rsp:'การดูแลทีมรักษาความปลอดภัย',rco:'การสนับสนุนจากบริษัทผู้ให้บริการ',rws:'ความร่วมมือจากหน่วยงานปฏิบัติงาน'};return{id:'f2:'+prefix,label:labels[prefix]||g.t.th,group:g}});const topics=[{id:'all',label:'รายงานทุกหัวข้อ'},{id:'f1',label:'คุณภาพบริการ รปภ. · คะแนนรายข้อ'},...ratingTopics,{id:'f3:type',label:'ข้อเสนอแนะ · แยกตามประเภท'},{id:'f3:about',label:'ข้อเสนอแนะ · แยกตามเรื่องที่เกี่ยวข้อง'},{id:'f3:urg',label:'ข้อเสนอแนะ · แยกตามความเร่งด่วน'}];if(!topics.some(x=>x.id===reportTopic))reportTopic='all';const selectedTopic=topics.find(x=>x.id===reportTopic)||topics[0];const dimensionLabel={type:'ประเภท',about:'เกี่ยวกับ',urg:'ความเร่งด่วน'};const renderF3Report=(dim,includeRows=true)=>{const rows=items.map(x=>{const a=x.answers||{};return'<tr><td>'+safeDate(x.created_at)+'</td><td>'+esc(a[dim]||'—')+'</td><td>'+esc(a.cdetail||'—')+'</td><td>'+esc(statusLabel[x.status]||'ใหม่')+'</td></tr>'}).join('');return'<h2>ข้อเสนอแนะและร้องเรียน · '+dimensionLabel[dim]+'</h2><p class=report-meta>รายการล่าสุดที่ระบบส่งมาไม่เกิน 500 รายการ · สรุปจำนวนจากข้อมูลทั้งหมด</p>'+countRows(D.f3.info[dim])+(includeRows?'<div class=admin-table-wrap><table class=admin-table><thead><tr><th>วันที่</th><th>'+dimensionLabel[dim]+'</th><th>รายละเอียด</th><th>สถานะ</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'')};const f2CommentsFor=prefix=>{const key={rsm:'csm',rsp:'csp',rco:'cco',rws:'cws'}[prefix];if(!key)return'';const label=F.f2.com.find(c=>c[0]===key)?.[1]?.th||'ความคิดเห็น';const vals=D.f2.comments?.[key]||[];return vals.length?'<h3>'+esc(label)+'</h3>'+vals.map(v=>'<div class=admin-comment>'+esc(v)+'</div>').join(''):'<p class=admin-empty>ไม่มีความคิดเห็นในหัวข้อนี้</p>'};const renderTopic=topic=>{if(topic.id==='f1')return'<h2>คุณภาพบริการ รปภ.</h2><p class=report-meta>ผู้ตอบ '+D.f1.n+' ราย · คะแนนเฉลี่ยจาก 5</p>'+scoreBlock('f1',F.f1.groups[0]);if(topic.id.startsWith('f2:')){const prefix=topic.id.slice(3),group=F.f2.groups.find(g=>g.items[0][0].startsWith(prefix));return'<h2>'+esc(topic.label)+'</h2><p class=report-meta>คำตอบเสียงจาก รปภ. · คะแนนเฉลี่ยจาก 5</p>'+scoreBlock('f2',group)+f2CommentsFor(prefix)}if(topic.id.startsWith('f3:'))return renderF3Report(topic.id.split(':')[1]);return'<h2>รายงานทุกหัวข้อ</h2>'+topics.slice(1).map(t=>'<section class=report-section>'+(t.id.startsWith('f3:')?renderF3Report(t.id.split(':')[1],false):renderTopic(t))+'</section>').join('')};const issueRows=items.map(x=>{const a=x.answers||{};return'<tr><td>'+safeDate(x.created_at)+'</td><td>'+esc(a.about||'—')+'</td><td>'+esc(a.type||'—')+'</td><td>'+esc(a.urg||'—')+'</td><td>'+esc(a.cdetail||'—')+(a.cwhere?'<small class=admin-note>'+esc(a.cwhere)+'</small>':'')+'</td><td><select class=status-select data-status-id="'+esc(x.id)+'" aria-label="เปลี่ยนสถานะ"><option value=new '+(x.status==='new'?'selected':'')+'>ใหม่</option><option value=in_progress '+(x.status==='in_progress'?'selected':'')+'>กำลังดำเนินการ</option><option value=done '+(x.status==='done'?'selected':'')+'>เสร็จแล้ว</option></select></td><td><button class=link data-contact-id="'+esc(x.id)+'">ดูช่องทาง</button><span class=contact-value hidden></span></td></tr>'}).join('');const scoreCircle=(label,form)=>{const vals=Object.values(D[form].avg||{}),val=average(form),pct=val*20,display=vals.length?val.toFixed(2):'—';return'<section class=score-tile><div class=score-ring style="background:conic-gradient(var(--teal) '+pct+'%,#dce7e7 '+pct+'%)"><div class=score-ring-inner><b>'+display+'</b><small>/ 5</small></div></div><h3>'+label+'</h3><p>ผู้ตอบ '+D[form].n+' ราย</p></section>'};const statusBar=(label,value,color)=>'<div class=status-bar-row><span>'+label+'</span><div class=trk><i style="width:'+Math.min(100,value/Math.max(1,D.f3.n)*100)+'%;background:'+color+'"></i></div><b>'+value+'</b></div>';const filterHtml='<div class="admin-filters report-controls"><label>ตั้งแต่ <input id=filter-from type=date value="'+esc(adminFilters.from)+'"></label><label>ถึง <input id=filter-to type=date value="'+esc(adminFilters.to)+'"></label><label>สถานะในรายการ <select id=filter-status><option value=all>ทุกสถานะ</option><option value=new>ใหม่</option><option value=in_progress>กำลังดำเนินการ</option><option value=done>เสร็จแล้ว</option></select></label><button class=primary id=apply-filters>ใช้ตัวกรอง</button></div>';let h='<div class=admin><header class=admin-head><div><h1>Security Feedback Hub</h1><p>สรุปและออกรายงานจาก Supabase</p></div><div class=admin-actions><button id=logout-admin>← หน้าแรก / ออกจากระบบ</button><button id=refresh-admin>รีเฟรชข้อมูล</button><button id=export-csv>ส่งออก CSV</button><button class=primary id=print-report>พิมพ์ / บันทึก PDF</button></div></header><nav class=admin-nav aria-label="เมนูรายงาน"><button data-admin-view=dashboard class="'+(adminView==='dashboard'?'on':'')+'">Dashboard</button><button data-admin-view=reports class="'+(adminView==='reports'?'on':'')+'">รายงานแยกหัวข้อ</button><button data-admin-view=issues class="'+(adminView==='issues'?'on':'')+'">ติดตามเรื่อง ('+statCounts.new+' ใหม่)</button></nav>'+filterHtml;
-if(adminView==='dashboard'){h+='<h2 class=page-heading>Dashboard · ภาพรวม</h2><p class=report-meta>ภาพรวมทุกแบบประเมินในช่วงวันที่เลือก</p><div class=admin-kpis><section class=admin-kpi><small>คำตอบทั้งหมด</small><b>'+total+'</b></section><section class=admin-kpi><small>แบบประเมินบริการ · f1</small><b>'+D.f1.n+'</b></section><section class=admin-kpi><small>เสียงจาก รปภ. · f2</small><b>'+D.f2.n+'</b></section><section class=admin-kpi><small>ข้อเสนอแนะ · f3</small><b>'+D.f3.n+'</b></section></div><section class=card><div class=panel-title><h3>คะแนนเฉลี่ย</h3><small>คะแนนเต็ม 5</small></div><div class=score-tiles>'+scoreCircle('คุณภาพบริการ รปภ.','f1')+scoreCircle('เสียงจาก รปภ.','f2')+'</div></section><section class=card><div class=panel-title><h3>สถานะเรื่อง f3</h3><small>จำนวน '+D.f3.n+' เรื่อง</small></div>'+statusBar('ใหม่',statCounts.new,'#d28a00')+statusBar('กำลังดำเนินการ',statCounts.in_progress,'#2873b8')+statusBar('เสร็จแล้ว',statCounts.done,'var(--teal)')+'</section><section class=card><div class=panel-title><h3>ประเภทข้อเสนอแนะ</h3></div>'+countRows(D.f3.info.type)+'</section>'}
-if(adminView==='reports'){h+='<section class=report-sheet><div class=report-title><small>SECURITY FEEDBACK HUB · REPORT</small><h1>'+esc(selectedTopic.label)+'</h1><p>ช่วงวันที่ '+(adminFilters.from||'ทั้งหมด')+' ถึง '+(adminFilters.to||'ปัจจุบัน')+' · จัดทำเมื่อ '+new Date().toLocaleDateString('th-TH')+'</p></div><label class=topic-picker>เลือกหัวข้อรายงาน <select id=report-topic>'+topics.map(t=>'<option value="'+esc(t.id)+'" '+(t.id===reportTopic?'selected':'')+'>'+esc(t.label)+'</option>').join('')+'</select></label><div class=report-content>'+renderTopic(selectedTopic)+'</div></section>'}
-if(adminView==='issues'){h+='<section class=card><div class=panel-title><h3>ติดตามข้อเสนอแนะและร้องเรียน</h3><small>รายการล่าสุดไม่เกิน 500 · ผู้ดูแลเป็นผู้เปลี่ยนสถานะ · ช่องทางติดต่อไม่แสดงจนกดดู</small></div><div class=admin-table-wrap><table class=admin-table><thead><tr><th>วันที่</th><th>เกี่ยวกับ</th><th>ประเภท</th><th>ความเร่งด่วน</th><th>รายละเอียด</th><th>สถานะ</th><th>ติดต่อกลับ</th></tr></thead><tbody>'+issueRows+'</tbody></table></div></section>'}
-app.innerHTML=h;const fs=document.getElementById('filter-status');if(fs)fs.value=adminFilters.status;const reportSelect=document.getElementById('report-topic');if(reportSelect)reportSelect.value=reportTopic}function route(){const r=location.hash.slice(2);if(r!='f2')GP='';if(r!='summary')KP='';
- if(F[r]){A={};if(!OPEN[r]){cur='';app.innerHTML=`<div class=top><a class=back href="#/">← หน้าแรก · Home</a></div><div class=thanks><div class=big>ปิดรับการประเมินแล้ว<br>Closed</div><p class=sub>ขอบคุณสำหรับความร่วมมือ · Thank you</p></div>`}
- else if(r=='f2'&&API&&!GP)gate();else form(r)}
- else if(r=='summary')summary();else{cur='';home()}scrollTo(0,0)}
-addEventListener('hashchange',route);route();
+app.addEventListener('input',e=>{const c=e.target.dataset.c;if(c){const v=e.target.value.trim();v?A[c]=v:delete A[c];saveDraft();prog()}});
+app.addEventListener('change',async e=>{
+  const sel=e.target.closest('[data-status-id]');if(!sel)return;
+  const before=(D.f3.items||[]).find(x=>x.id===sel.dataset.statusId)?.status||'new';
+  sel.disabled=true;
+  try{
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY},body:JSON.stringify({action:'update_status',key:KP,id:sel.dataset.statusId,status:sel.value})});
+    const r=await res.json();
+    if(!res.ok||!r.ok)throw new Error(r.error||'status_update_failed');
+    await summary();
+  }catch{
+    alert('บันทึกสถานะไม่สำเร็จ กรุณาลองใหม่');sel.value=before;sel.disabled=false;
+  }
+});
+
+async function openContact(button){
+  button.disabled=true;
+  try{
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY},body:JSON.stringify({action:'get_contact',key:KP,id:button.dataset.contactId})});
+    const r=await res.json();
+    if(!res.ok||r.error)throw new Error(r.error||'contact_lookup_failed');
+    const value=button.parentElement.querySelector('.contact-value');
+    value.textContent=r.contact||'ไม่ได้ระบุช่องทางติดต่อ';
+    value.hidden=false;button.hidden=true;
+  }catch{
+    alert('เปิดข้อมูลติดต่อกลับไม่สำเร็จ กรุณาลองใหม่');button.disabled=false;
+  }
+}
+
+let D={f1:{n:0,avg:{},comments:{},info:{}},f2:{n:0,avg:{},comments:{},info:{}},f3:{n:0,avg:{},comments:{},info:{},items:[],status_counts:{new:0,in_progress:0,done:0}}},V='all',adminView='dashboard',reportTopic='all',adminFilters={form:'all',from:'',to:'',status:'all'};
+
+function gateSum(msg){
+  cur='';
+  app.innerHTML=`<div class=top><a class=back href="#/">← หน้าแรก · Home</a></div>
+  <div class=fh><div class=lg role=img aria-label="IFS"></div><div><h1>สรุปผลการประเมิน</h1><p>สำหรับผู้ดูแลระบบ · กรอกรหัสผ่านเพื่อดูภาพรวม ออกรายงาน และติดตามเรื่อง</p></div></div>
+  <section class=card>
+    <label for=gp><b>รหัสผ่านผู้ดูแล (Summary Key)</b></label>
+    <div class=pw-wrap>
+      <input id=gp type=password autocomplete=off enterkeyhint=go placeholder="กรอกรหัสดูสรุปผล" aria-label="รหัสดูสรุปผล">
+      <button type=button class=pw-toggle data-toggle-pw=gp aria-pressed=false>แสดง</button>
+    </div>
+    <p class=note id=ge role=alert${msg?'':' hidden'}>${esc(msg||'')}</p>
+    <button type=button class=send id=gb>ดูสรุปผล</button>
+  </section>`;
+  setTimeout(()=>document.getElementById('gp')?.focus(),0);
+}
+
+function chk(){
+  const input=document.getElementById('gp');if(!input)return;
+  const value=input.value.trim();
+  if(!value){const error=document.getElementById('ge');if(error){error.textContent='กรุณากรอกรหัส';error.hidden=false}input.focus();return}
+  KP=value;summary();
+}
+
+async function summary(){
+  if(!KP)return gateSum();
+  app.innerHTML='<p class=sub>กำลังโหลดรายงาน…</p>';
+  try{
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY},body:JSON.stringify({action:'summary',key:KP,filters:adminFilters})});
+    const r=await res.json();
+    if(!res.ok||r.error){KP='';return gateSum(r.error==='summary_failed'?'โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่':'รหัสไม่ถูกต้อง')}
+    D=r;drawSum();
+  }catch{
+    KP='';gateSum('โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่');
+  }
+}
+
+function exportAdminCsv(){
+  const rows=[['ประเภทข้อมูล','หัวข้อรายงาน','วันที่','รายละเอียด','ค่า','สถานะ']];
+  const dimensionLabel={type:'ประเภท',about:'เกี่ยวกับ',urg:'ความเร่งด่วน'};
+  const addScores=(form,group,label)=>{for(const [key,q] of group.items){const value=D[form].avg[key];if(Number.isFinite(value))rows.push(['คะแนนเฉลี่ย',label,'',q.th,value,''])}};
+  const addInfo=(form,infoList,label)=>{for(const inf of infoList){for(const [name,count] of Object.entries(D[form].info?.[inf.k]||{}))rows.push(['ข้อมูลผู้ตอบ',label,'',inf.q.th+': '+name,count,''])}};
+  const addComments=(form,keys,label)=>{for(const [k,q] of F[form].com){if(!keys.includes(k))continue;for(const comment of D[form].comments?.[k]||[])rows.push(['ความคิดเห็น',label,'',q.th,comment,''])}};
+  const addF3=dim=>{
+    for(const [name,count] of Object.entries(D.f3.info[dim]||{}))rows.push(['จำนวนรายการ',dimensionLabel[dim],'',name,count,'']);
+    for(const item of D.f3.items||[]){const a=item.answers||{};rows.push(['รายการ',dimensionLabel[dim],new Date(item.created_at).toLocaleString('th-TH'),a[dim]||'',a.cdetail||'',item.status||'new'])}
+  };
+
+  if(reportTopic==='all'||reportTopic==='f1'){
+    addScores('f1',F.f1.groups[0],'คุณภาพบริการ รปภ.');
+    addInfo('f1',F.f1.info,'คุณภาพบริการ รปภ.');
+    addComments('f1',['cgood','cfix','cinc'],'คุณภาพบริการ รปภ.');
+  }
+
+  const f2Groups=F.f2.groups.map(g=>{
+    const prefix=g.items[0][0].replace(/\d+$/,'');
+    const labels={rsm:'การบริหารหน้างาน',rsp:'การดูแลทีมรักษาความปลอดภัย',rco:'การสนับสนุนจากบริษัทผู้ให้บริการ',rws:'ความร่วมมือจากหน่วยงานปฏิบัติงาน'};
+    return{id:'f2:'+prefix,label:labels[prefix]||g.t.th,group:g,prefix};
+  });
+  if(reportTopic==='all'||reportTopic.startsWith('f2:')){
+    for(const entry of f2Groups){
+      if(reportTopic!=='all'&&entry.id!==reportTopic)continue;
+      addScores('f2',entry.group,entry.label);
+      const key={rsm:'csm',rsp:'csp',rco:'cco',rws:'cws'}[entry.prefix];
+      if(key)addComments('f2',[key],entry.label);
+    }
+    if(reportTopic==='all'||reportTopic==='f2:general'){
+      addInfo('f2',F.f2.info,'เสียงจาก รปภ. · ข้อมูลทั่วไปและภาพรวม');
+      addComments('f2',['curg','cbet'],'เสียงจาก รปภ. · ปัญหาเร่งด่วนและข้อเสนอแนะภาพรวม');
+    }
+  }
+
+  if(reportTopic==='all'){
+    for(const dim of ['type','about','urg'])for(const [name,count] of Object.entries(D.f3.info[dim]||{}))rows.push(['จำนวนรายการ',dimensionLabel[dim],'',name,count,'']);
+    for(const item of D.f3.items||[]){const a=item.answers||{};rows.push(['รายการ','ข้อเสนอแนะ',new Date(item.created_at).toLocaleString('th-TH'),[a.about,a.type,a.urg].filter(Boolean).join(' · '),a.cdetail||'',item.status||'new'])}
+  }else if(reportTopic.startsWith('f3:'))addF3(reportTopic.split(':')[1]);
+
+  const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+  const csv='\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='security-feedback-'+reportTopic.replace(':','-')+'.csv';link.click();URL.revokeObjectURL(url);
+}
+
+function drawSum(){
+  cur='';
+  const statusLabel={new:'ใหม่',in_progress:'กำลังดำเนินการ',done:'เสร็จแล้ว'};
+  const items=D.f3.items||[];
+  const statCounts=D.f3.status_counts||{new:0,in_progress:0,done:0};
+  const total=D.f1.n+D.f2.n+D.f3.n;
+  const average=form=>{const vals=Object.values(D[form].avg||{});return vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length):0};
+
+  const scoreBlock=(form,group)=>{
+    const vals=group.items.map(([k,q])=>[q.th,D[form].avg[k]]).filter(v=>Number.isFinite(v[1]));
+    if(!vals.length)return '<p class=admin-empty>ยังไม่มีคะแนนในช่วงที่เลือก</p>';
+    return '<div class=report-score-list>'+vals.map(([q,v])=>'<div class="row'+(v<3.5?' low':'')+'"><span class=t>'+esc(q)+'</span><div class=trk><i style="width:'+Math.min(100,v/5*100)+'%;background:'+(v<3.5?'#D64545':'var(--teal)')+'"></i></div><b>'+v.toFixed(2)+'</b></div>').join('')+'</div>';
+  };
+
+  const countRows=(map,den)=>Object.entries(map||{}).map(([name,n])=>'<div class=row><span class=t>'+esc(name)+'</span><div class=trk><i style="width:'+Math.min(100,n/Math.max(1,den)*100)+'%;background:var(--teal)"></i></div><b>'+n+'</b></div>').join('')||'<p class=admin-empty>ไม่มีข้อมูล</p>';
+
+  const infoSection=(form,infoList,den)=>{
+    const boxes=infoList.map(inf=>{
+      const entries=Object.entries(D[form].info?.[inf.k]||{});
+      if(!entries.length)return '';
+      return '<div class=info-box><h4>'+esc(inf.q.th)+'</h4>'+countRows(D[form].info[inf.k],den)+'</div>';
+    }).filter(Boolean).join('');
+    return boxes?'<div class=info-grid>'+boxes+'</div>':'';
+  };
+
+  const commentsSection=(form,keys)=>{
+    return keys.map(key=>{
+      const label=F[form].com.find(c=>c[0]===key)?.[1]?.th||'ความคิดเห็น';
+      const vals=D[form].comments?.[key]||[];
+      return '<h3>'+esc(label)+' ('+vals.length+')</h3>'+(vals.length?vals.map(v=>'<div class=admin-comment>'+esc(v)+'</div>').join(''):'<p class=admin-empty>ไม่มีความคิดเห็นในหัวข้อนี้</p>');
+    }).join('');
+  };
+
+  const safeDate=x=>{try{return new Date(x).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}catch{return ''}};
+
+  const ratingTopics=F.f2.groups.map(g=>{
+    const prefix=g.items[0][0].replace(/\d+$/,'');
+    const labels={rsm:'การบริหารหน้างาน',rsp:'การดูแลทีมรักษาความปลอดภัย',rco:'การสนับสนุนจากบริษัทผู้ให้บริการ',rws:'ความร่วมมือจากหน่วยงานปฏิบัติงาน'};
+    return{id:'f2:'+prefix,label:labels[prefix]||g.t.th,group:g};
+  });
+  const topics=[
+    {id:'all',label:'รายงานทุกหัวข้อ'},
+    {id:'f1',label:'คุณภาพบริการ รปภ. · คะแนน ข้อมูลผู้ตอบ และความคิดเห็น'},
+    ...ratingTopics,
+    {id:'f2:general',label:'เสียงจาก รปภ. · ปัญหาเร่งด่วนและข้อเสนอแนะภาพรวม'},
+    {id:'f3:type',label:'ข้อเสนอแนะ · แยกตามประเภท'},
+    {id:'f3:about',label:'ข้อเสนอแนะ · แยกตามเรื่องที่เกี่ยวข้อง'},
+    {id:'f3:urg',label:'ข้อเสนอแนะ · แยกตามความเร่งด่วน'}
+  ];
+  if(!topics.some(x=>x.id===reportTopic))reportTopic='all';
+  const selectedTopic=topics.find(x=>x.id===reportTopic)||topics[0];
+  const dimensionLabel={type:'ประเภท',about:'เกี่ยวกับ',urg:'ความเร่งด่วน'};
+
+  const renderF3Report=(dim,includeRows=true)=>{
+    const rows=items.map(x=>{const a=x.answers||{};return'<tr><td>'+safeDate(x.created_at)+'</td><td>'+esc(a[dim]||'—')+'</td><td>'+esc(a.cdetail||'—')+'</td><td>'+esc(statusLabel[x.status]||'ใหม่')+'</td></tr>'}).join('');
+    return'<h2>ข้อเสนอแนะและร้องเรียน · '+dimensionLabel[dim]+'</h2><p class=report-meta>สรุปจำนวนจากข้อมูลทั้งหมดในช่วงวันที่ · รายการในตารางแสดงไม่เกิน 500 รายการล่าสุด</p>'+countRows(D.f3.info[dim],D.f3.n)+(includeRows?(rows?'<div class=admin-table-wrap><table class=admin-table><thead><tr><th>วันที่</th><th>'+dimensionLabel[dim]+'</th><th>รายละเอียด</th><th>สถานะ</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class=admin-empty>ไม่มีรายการในช่วงที่เลือก</p>'):'');
+  };
+
+  const renderTopic=topic=>{
+    if(topic.id==='f1'){
+      return'<h2>คุณภาพบริการ รปภ.</h2><p class=report-meta>ผู้ตอบ '+D.f1.n+' ราย · คะแนนเฉลี่ยจาก 5</p>'+
+        scoreBlock('f1',F.f1.groups[0])+
+        infoSection('f1',F.f1.info,D.f1.n)+
+        commentsSection('f1',['cgood','cfix','cinc']);
+    }
+    if(topic.id==='f2:general'){
+      return'<h2>เสียงจาก รปภ. · ปัญหาเร่งด่วนและข้อเสนอแนะภาพรวม</h2><p class=report-meta>ผู้ตอบ '+D.f2.n+' ราย</p>'+
+        infoSection('f2',F.f2.info,D.f2.n)+
+        commentsSection('f2',['curg','cbet']);
+    }
+    if(topic.id.startsWith('f2:')){
+      const prefix=topic.id.slice(3),group=F.f2.groups.find(g=>g.items[0][0].startsWith(prefix));
+      const key={rsm:'csm',rsp:'csp',rco:'cco',rws:'cws'}[prefix];
+      return'<h2>'+esc(topic.label)+'</h2><p class=report-meta>คำตอบเสียงจาก รปภ. ('+D.f2.n+' ราย) · คะแนนเฉลี่ยจาก 5</p>'+
+        scoreBlock('f2',group)+
+        (key?commentsSection('f2',[key]):'');
+    }
+    if(topic.id.startsWith('f3:'))return renderF3Report(topic.id.split(':')[1]);
+    return'<h2>รายงานทุกหัวข้อ</h2>'+topics.slice(1).map(t=>'<section class=report-section>'+(t.id.startsWith('f3:')?renderF3Report(t.id.split(':')[1],false):renderTopic(t))+'</section>').join('');
+  };
+
+  const issueRows=items.map(x=>{
+    const a=x.answers||{};
+    return'<tr><td>'+safeDate(x.created_at)+'</td><td>'+esc(a.about||'—')+'</td><td>'+esc(a.type||'—')+'</td><td>'+esc(a.urg||'—')+'</td><td>'+esc(a.cdetail||'—')+(a.cwhere?'<small class=admin-note>'+esc(a.cwhere)+'</small>':'')+'</td><td><select class=status-select data-status-id="'+esc(x.id)+'" aria-label="เปลี่ยนสถานะ"><option value=new '+(x.status==='new'?'selected':'')+'>ใหม่</option><option value=in_progress '+(x.status==='in_progress'?'selected':'')+'>กำลังดำเนินการ</option><option value=done '+(x.status==='done'?'selected':'')+'>เสร็จแล้ว</option></select></td><td><button type=button class=link data-contact-id="'+esc(x.id)+'">ดูช่องทาง</button><span class=contact-value hidden></span></td></tr>';
+  }).join('');
+
+  const scoreCircle=(label,form)=>{
+    const vals=Object.values(D[form].avg||{}),val=average(form),pct=val*20,display=vals.length?val.toFixed(2):'—';
+    return'<section class=score-tile><div class=score-ring style="background:conic-gradient(var(--teal) '+pct+'%,#dce7e7 '+pct+'%)"><div class=score-ring-inner><b>'+display+'</b><small>/ 5</small></div></div><h3>'+label+'</h3><p>ผู้ตอบ '+D[form].n+' ราย</p></section>';
+  };
+  const statusBar=(label,value,color)=>'<div class=status-bar-row><span>'+label+'</span><div class=trk><i style="width:'+Math.min(100,value/Math.max(1,D.f3.n)*100)+'%;background:'+color+'"></i></div><b>'+value+'</b></div>';
+  const filterHtml='<div class="admin-filters report-controls"><label>ตั้งแต่ <input id=filter-from type=date value="'+esc(adminFilters.from)+'"></label><label>ถึง <input id=filter-to type=date value="'+esc(adminFilters.to)+'"></label><label>สถานะในรายการ <select id=filter-status><option value=all>ทุกสถานะ</option><option value=new>ใหม่</option><option value=in_progress>กำลังดำเนินการ</option><option value=done>เสร็จแล้ว</option></select></label><button type=button class=primary id=apply-filters>ใช้ตัวกรอง</button></div>';
+
+  const f1CommentCount=['cgood','cfix','cinc'].reduce((sum,k)=>sum+(D.f1.comments?.[k]?.length||0),0);
+  const f2CommentCount=['csm','csp','cco','cws','curg','cbet'].reduce((sum,k)=>sum+(D.f2.comments?.[k]?.length||0),0);
+  const statusFilterNote=adminFilters.status!=='all'?'<p class=admin-note>* ตัวกรอง "สถานะในรายการ" ใช้กรองเฉพาะตารางติดตามเรื่อง ส่วนตัวเลขภาพรวมและสัดส่วนหมวดหมู่คำนวณจากทุกสถานะในช่วงวันที่ที่เลือก</p>':'';
+  const truncNote=(D.f3.items_truncated||items.length>=500)?'<p class=note>แสดงสูงสุด 500 รายการล่าสุด — แนะนำให้กรองช่วงวันที่หรือสถานะเพื่อดูรายการที่เจาะจงขึ้น</p>':'';
+
+  let h='<div class=admin><header class=admin-head><div><h1>Security Feedback Hub</h1><p>สรุปและออกรายงานจาก Supabase</p></div><div class=admin-actions><button type=button id=logout-admin>← หน้าแรก / ออกจากระบบ</button><button type=button id=refresh-admin>รีเฟรชข้อมูล</button><button type=button id=export-csv>ส่งออก CSV</button><button type=button class=primary id=print-report>พิมพ์ / บันทึก PDF</button></div></header><nav class=admin-nav aria-label="เมนูรายงาน"><button type=button data-admin-view=dashboard class="'+(adminView==='dashboard'?'on':'')+'">Dashboard</button><button type=button data-admin-view=reports class="'+(adminView==='reports'?'on':'')+'">รายงานแยกหัวข้อ</button><button type=button data-admin-view=issues class="'+(adminView==='issues'?'on':'')+'">ติดตามเรื่อง ('+statCounts.new+' ใหม่)</button></nav>'+filterHtml+statusFilterNote;
+
+  if(adminView==='dashboard'){
+    h+='<h2 class=page-heading>Dashboard · ภาพรวม</h2><p class=report-meta>ภาพรวมทุกแบบประเมินในช่วงวันที่เลือก</p><div class=admin-kpis><section class=admin-kpi><small>คำตอบทั้งหมด</small><b>'+total+'</b></section><section class=admin-kpi><small>แบบประเมินบริการ · f1</small><b>'+D.f1.n+'</b></section><section class=admin-kpi><small>เสียงจาก รปภ. · f2</small><b>'+D.f2.n+'</b></section><section class=admin-kpi><small>ข้อเสนอแนะ · f3</small><b>'+D.f3.n+'</b></section></div><section class=card><div class=panel-title><h3>คะแนนเฉลี่ย</h3><small>คะแนนเต็ม 5</small></div><div class=score-tiles>'+scoreCircle('คุณภาพบริการ รปภ.','f1')+scoreCircle('เสียงจาก รปภ.','f2')+'</div></section><section class=card><div class=panel-title><h3>ข้อมูลผู้ตอบ f1 และความคิดเห็น</h3><div class=admin-actions><button type=button data-jump-topic=f1>ดูรายงาน f1 ('+f1CommentCount+' ความเห็น)</button><button type=button data-jump-topic="f2:general">ปัญหาเร่งด่วน f2 ('+f2CommentCount+' ความเห็น)</button></div></div>'+(infoSection('f1',F.f1.info,D.f1.n)||'<p class=admin-empty>ยังไม่มีข้อมูลผู้ตอบ f1 ในช่วงที่เลือก</p>')+'</section><section class=card><div class=panel-title><h3>สถานะเรื่อง f3</h3><small>จำนวน '+D.f3.n+' เรื่อง</small></div>'+statusBar('ใหม่',statCounts.new,'#d28a00')+statusBar('กำลังดำเนินการ',statCounts.in_progress,'#2873b8')+statusBar('เสร็จแล้ว',statCounts.done,'var(--teal)')+'</section><section class=card><div class=panel-title><h3>ประเภทข้อเสนอแนะ (f3)</h3></div>'+countRows(D.f3.info.type,D.f3.n)+'</section>';
+  }
+  if(adminView==='reports'){
+    h+='<section class=report-sheet><div class=report-title><small>SECURITY FEEDBACK HUB · REPORT</small><h1>'+esc(selectedTopic.label)+'</h1><p>ช่วงวันที่ '+(adminFilters.from||'ทั้งหมด')+' ถึง '+(adminFilters.to||'ปัจจุบัน')+' · จัดทำเมื่อ '+new Date().toLocaleDateString('th-TH')+'</p></div><label class=topic-picker>เลือกหัวข้อรายงาน <select id=report-topic>'+topics.map(t=>'<option value="'+esc(t.id)+'" '+(t.id===reportTopic?'selected':'')+'>'+esc(t.label)+'</option>').join('')+'</select></label><div class=report-content>'+renderTopic(selectedTopic)+'</div></section>';
+  }
+  if(adminView==='issues'){
+    h+='<section class=card><div class=panel-title><h3>ติดตามข้อเสนอแนะและร้องเรียน</h3><small>รายการล่าสุดไม่เกิน 500 · ผู้ดูแลเป็นผู้เปลี่ยนสถานะ · ช่องทางติดต่อไม่แสดงจนกดดู</small></div>'+truncNote+(issueRows?'<div class=admin-table-wrap><table class=admin-table><thead><tr><th>วันที่</th><th>เกี่ยวกับ</th><th>ประเภท</th><th>ความเร่งด่วน</th><th>รายละเอียด</th><th>สถานะ</th><th>ติดต่อกลับ</th></tr></thead><tbody>'+issueRows+'</tbody></table></div>':'<p class=admin-empty>ไม่มีรายการตามเงื่อนไขที่เลือก</p>')+'</section>';
+  }
+
+  app.innerHTML=h;
+  const fs=document.getElementById('filter-status');if(fs)fs.value=adminFilters.status;
+  const reportSelect=document.getElementById('report-topic');if(reportSelect)reportSelect.value=reportTopic;
+}
+
+function route(){
+  const r=location.hash.slice(2);
+  if(r!='f2')GP='';
+  if(r!='summary')KP='';
+  if(F[r]){
+    A=loadDraft(r);
+    if(!OPEN[r]){
+      cur='';
+      app.innerHTML=`<div class=top><a class=back href="#/">← หน้าแรก · Home</a></div><div class=thanks><div class=big>ปิดรับการประเมินแล้ว<br>Closed</div><p class=sub>ขอบคุณสำหรับความร่วมมือ · Thank you</p><div class=thanks-actions><a class=btn-cta href="#/">← กลับหน้าแรก · Home</a></div></div>`;
+    }else if(r=='f2'&&API&&!GP)gate();
+    else form(r);
+  }else if(r=='summary')summary();
+  else home();
+  scrollTo(0,0);
+}
+
+addEventListener('hashchange',route);
+route();
+syncOpenForms();
 </script></body></html>
